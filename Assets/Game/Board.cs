@@ -92,9 +92,9 @@ namespace ToyArmy.Game
         public void Mark(Hex? selected, IEnumerable<Hex> reachable, IEnumerable<Hex> targets)
         {
             var shape = new Shape();
-            foreach (Hex h in reachable) shape.Fill(HexLayout.Center(map, h), 0.9f, new Color(1, 1, 1, 0.28f));
+            foreach (Hex h in reachable) shape.Fill(HexLayout.Center(map, h), 0.9f, new Color(1, 1, 1, 0.5f));
             foreach (Hex h in targets) shape.Ring(HexLayout.Center(map, h), new Color(0.85f, 0.2f, 0.15f, 0.9f));
-            if (selected is Hex s) shape.Ring(HexLayout.Center(map, s), Color.white);
+            if (selected is Hex s) shape.Ring(HexLayout.Center(map, s), new Color(0.13f, 0.17f, 0.13f));
             Draw(marks, shape);
         }
 

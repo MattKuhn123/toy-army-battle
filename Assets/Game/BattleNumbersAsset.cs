@@ -10,12 +10,12 @@ namespace ToyArmy.Game
         public BattleNumbers Rules = new BattleNumbers();
 
         [Header("Map colors")]
-        public Color GrassColor = new Color(0.56f, 0.66f, 0.38f);
-        public Color ForestColor = new Color(0.30f, 0.45f, 0.27f);
-        public Color TownColor = new Color(0.72f, 0.62f, 0.52f);
-        public Color KnollColor = new Color(0.58f, 0.57f, 0.54f);
-        public Color RoadColor = new Color(0.80f, 0.72f, 0.52f);
-        public Color HillsideColor = new Color(0.36f, 0.32f, 0.24f);
+        public Color GrassColor = new Color(0.72f, 0.76f, 0.66f);
+        public Color ForestColor = new Color(0.48f, 0.58f, 0.50f);
+        public Color TownColor = new Color(0.68f, 0.60f, 0.57f);
+        public Color KnollColor = new Color(0.60f, 0.60f, 0.63f);
+        public Color RoadColor = new Color(0.87f, 0.84f, 0.76f);
+        public Color HillsideColor = new Color(0.42f, 0.40f, 0.35f);
 
         public Color ColorOf(ToyArmy.Rules.Terrain terrain)
         {

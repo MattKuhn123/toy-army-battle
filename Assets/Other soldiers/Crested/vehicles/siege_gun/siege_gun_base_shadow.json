@@ -1,0 +1,180 @@
+{
+ "frames": {
+  "drive_down": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "sourceSize": {
+    "w": 320,
+    "h": 320
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.7077
+   }
+  },
+  "drive_down_right": {
+   "frame": {
+    "x": 320,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "sourceSize": {
+    "w": 320,
+    "h": 320
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.7077
+   }
+  },
+  "drive_up_right": {
+   "frame": {
+    "x": 640,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "sourceSize": {
+    "w": 320,
+    "h": 320
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.7077
+   }
+  },
+  "drive_up": {
+   "frame": {
+    "x": 0,
+    "y": 320,
+    "w": 320,
+    "h": 320
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "sourceSize": {
+    "w": 320,
+    "h": 320
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.7077
+   }
+  },
+  "drive_up_left": {
+   "frame": {
+    "x": 320,
+    "y": 320,
+    "w": 320,
+    "h": 320
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "sourceSize": {
+    "w": 320,
+    "h": 320
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.7077
+   }
+  },
+  "drive_down_left": {
+   "frame": {
+    "x": 640,
+    "y": 320,
+    "w": 320,
+    "h": 320
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 320,
+    "h": 320
+   },
+   "sourceSize": {
+    "w": 320,
+    "h": 320
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.7077
+   }
+  }
+ },
+ "animations": {
+  "drive_down": [
+   "drive_down"
+  ],
+  "drive_down_right": [
+   "drive_down_right"
+  ],
+  "drive_up_right": [
+   "drive_up_right"
+  ],
+  "drive_up": [
+   "drive_up"
+  ],
+  "drive_up_left": [
+   "drive_up_left"
+  ],
+  "drive_down_left": [
+   "drive_down_left"
+  ]
+ },
+ "meta": {
+  "image": "siege_gun_base_shadow.png",
+  "size": {
+   "w": 960,
+   "h": 640
+  },
+  "scale": "1",
+  "unit": "siege_gun",
+  "sheet": "base",
+  "layer": "shadow",
+  "pixels_per_metre": 49.23
+ }
+}

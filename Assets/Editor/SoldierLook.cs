@@ -6,12 +6,12 @@ using UnityEngine;
 namespace ToyArmy.EditorTools
 {
     /// <summary>
-    /// Changes what the soldiers look like. Both sets have the same file names and frames, so they simply trade places:
-    /// the one in use sits with the rest of the art, and the other waits outside Resources, where it doesn't make the web version bigger.
+    /// Changes what the soldiers look like, also the ones riding in and working the vehicles. Both sets have the same file names and frames, so they simply trade places:
+    /// the one in use sits in Resources, and the other waits outside Resources, where it doesn't make the web version bigger.
     /// </summary>
     public static class SoldierLook
     {
-        const string InUse = "Assets/Resources/toy_army/half_size/soldiers";
+        const string InUse = "Assets/Resources/toy_army/half_size";
         public const string Waiting = "Assets/Other soldiers";
         const string Plastic = "Plastic", Crested = "Crested";
 

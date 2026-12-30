@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce6636f1cccf21fd0fa9ae2d0771227, type: 3}
+  m_Name: Half-track infantry
+  m_EditorClassIdentifier: ToyArmy.Game::ToyArmy.Game.UnitTypeAsset
+  Rules:
+    Id: half_track
+    Name: Half-track infantry
+    Men: 600
+    PointsPerTurn: 18
+    WeaponPower: 80
+    HandToHand: 80
+    Rounds: 10
+    Guns: 0
+    GunPowerByRange: 
+    FiresFromDistance: 0
+    IsCommander: 0
+    Formations:
+    - Name: mounted
+      Move:
+        Grass: 3
+        Forest: 6
+        Town: 3
+        Knoll: 8
+      Road: 2
+      Change:
+        Grass: 5
+        Forest: 6
+        Town: 7
+        Knoll: 8
+      Attack: 10
+      ChangesToAttack: 0
+      CanCharge: 0
+      CombatReady: 0
+      CanBeSurprised: 0
+      FirePercent: 70
+      OrganizationLostDefending: 8
+      HealthLostDefending: 14
+      HealthFromRest: 8
+      OrganizationFromRest: 8
+      Art: half_track
+      Figures: 1
+      MoveAnimation: drive
+      StillAnimation: drive
+      StillAnimationPlays: 0
+      FireAnimation: fire
+    - Name: dismounted
+      Move:
+        Grass: 5
+        Forest: 10
+        Town: 10
+        Knoll: 12
+      Road: 0
+      Change:
+        Grass: 6
+        Forest: 7
+        Town: 8
+        Knoll: 9
+      Attack: 10
+      ChangesToAttack: 0
+      CanCharge: 1
+      CombatReady: 1
+      CanBeSurprised: 0
+      FirePercent: 100
+      OrganizationLostDefending: 4
+      HealthLostDefending: 7
+      HealthFromRest: 7
+      OrganizationFromRest: 7
+      Art: assault
+      Figures: 5
+      MoveAnimation: run
+      StillAnimation: stand_aim
+      StillAnimationPlays: 0
+      FireAnimation: fire_stand

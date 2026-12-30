@@ -5,16 +5,22 @@ using UnityEngine;
 
 namespace ToyArmy.Game
 {
-    /// <summary>Draws one unit: shadow, body, turret and muzzle flash, all placed by the same ground point.</summary>
+    /// <summary>Draws one figure: shadow, body, turret and muzzle flash, all placed by the same ground point.</summary>
     public sealed class UnitView : MonoBehaviour
     {
         const int ShadowOrder = -20000;
+        const int LyingOrder = -15000;
+        const float VehicleMetresPerSecond = 9f;
 
-        SpriteLibrary library;
+        /// <summary>1 is normal speed. Raised for a moment when the player skips ahead.</summary>
+        public static float Pace = 1;
+
         Side side;
         string unit = "";
         string still = "";
+        bool stillPlays;
         string playing = "";
+        string lying = "";
         Direction facing;
         float time;
         Action finished;
@@ -22,31 +28,33 @@ namespace ToyArmy.Game
         List<Direction> pathFacing = new List<Direction>();
         SpriteRenderer shadow, body, turretShadow, turret, effect;
 
-        public float VehicleMetresPerSecond = 5f;
-        public bool Busy => path.Count > 0 || finished != null;
-
-        public void Setup(SpriteLibrary lib, Side unitSide)
+        public static UnitView Create(string label, Transform parent, Side side)
         {
-            library = lib;
-            side = unitSide;
-            shadow = Layer("shadow");
-            turretShadow = Layer("turret shadow");
-            body = Layer("body");
-            turret = Layer("turret");
-            effect = Layer("effect");
+            // Made again from the unit's setup every time, so it isn't saved with the scene.
+            var o = new GameObject(label) { hideFlags = Application.isPlaying ? HideFlags.DontSave : HideFlags.HideAndDontSave };
+            o.transform.SetParent(parent, false);
+            var view = o.AddComponent<UnitView>();
+            view.side = side;
+            view.shadow = view.Layer("shadow");
+            view.turretShadow = view.Layer("turret shadow");
+            view.body = view.Layer("body");
+            view.turret = view.Layer("turret");
+            view.effect = view.Layer("effect");
+            return view;
         }
 
         SpriteRenderer Layer(string layer)
         {
-            var o = new GameObject(layer);
+            var o = new GameObject(layer) { hideFlags = gameObject.hideFlags };
             o.transform.SetParent(transform, false);
             return o.AddComponent<SpriteRenderer>();
         }
 
-        /// <summary>Stands still, showing the first frame of the animation.</summary>
-        public void Stand(string unitArt, string animation, Direction direction)
+        /// <summary>Stands still, showing the first frame of the animation, or all of it over and over.</summary>
+        public void Stand(string unitArt, string animation, bool plays, Direction direction)
         {
-            unit = unitArt; still = animation; playing = ""; facing = direction; time = 0;
+            unit = unitArt; still = animation; stillPlays = plays; playing = ""; facing = direction; time = 0;
+            path.Clear(); pathFacing.Clear(); finished = null;
             Draw();
         }
 
@@ -62,16 +70,23 @@ namespace ToyArmy.Game
         /// <summary>Plays the animation once through, then stands still again.</summary>
         public void PlayOnce(string animation, Direction direction, Action whenDone)
         {
-            playing = animation; facing = direction; time = 0; finished = whenDone ?? (() => { });
+            playing = animation; facing = direction; time = 0; finished = whenDone;
             Draw();
         }
 
-        void Update() => Advance(Time.deltaTime);
+        /// <summary>Falls or blows up, and stays on the ground like that. A wreck keeps smoking.</summary>
+        public void Fall(string unitArt, string animation, Direction direction, Action whenDone)
+        {
+            unit = unitArt; still = lying = animation;
+            PlayOnce(animation, direction, whenDone);
+        }
 
-        /// <summary>Moves the clock on. Also called directly when taking pictures outside play mode.</summary>
+        void Update() => Advance(Time.deltaTime * Pace);
+
+        /// <summary>Moves the clock on. Also called directly when playing animations outside play mode.</summary>
         public void Advance(float seconds)
         {
-            if (playing == "") return;
+            if (playing == "" && !stillPlays && lying == "") return;
             time += seconds;
             if (path.Count > 0)
             {
@@ -97,9 +112,9 @@ namespace ToyArmy.Game
                 }
                 if (path.Count == 0) Finish();
             }
-            else
+            else if (playing != "")
             {
-                SpriteLibrary.Animation a = library[unit].Animations[playing];
+                SpriteLibrary.Animation a = SpriteLibrary.Shared[unit].Animations[playing];
                 if (time * a.Fps >= a.Frames) Finish();
             }
             Draw();
@@ -108,7 +123,7 @@ namespace ToyArmy.Game
         /// <summary>Soldiers go exactly as fast as their legs do, so their feet don't slide.</summary>
         float Speed()
         {
-            SpriteLibrary.Animation a = library[unit].Animations[playing];
+            SpriteLibrary.Animation a = SpriteLibrary.Shared[unit].Animations[playing];
             return a.GroundMetresPerLoop is float metres && metres > 0 ? metres * a.Fps / a.Frames : VehicleMetresPerSecond;
         }
 
@@ -124,10 +139,11 @@ namespace ToyArmy.Game
         void Draw()
         {
             string color = side == Side.Green ? "green" : "tan";
-            var animations = library[unit].Animations;
+            var animations = SpriteLibrary.Shared[unit].Animations;
+            bool down = lying != "" && playing == "";
             string name = playing == "" ? still : playing;
             SpriteLibrary.Animation a = animations[name];
-            int frame = playing == "" ? 0 : (int)(time * a.Fps);
+            int frame = down ? a.Frames - 1 : playing == "" && !stillPlays ? 0 : (int)(time * a.Fps);
 
             string under = name, over = null;
             int underFrame = frame;
@@ -141,12 +157,15 @@ namespace ToyArmy.Game
             int overFrame = over == name ? frame : 0;
             Show(turretShadow, over, "shadow", overFrame);
             Show(turret, over, color, overFrame);
-            Show(effect, name, "effect", frame, true);
+            if (!down) Show(effect, name, "effect", frame, true);
+            else if (string.IsNullOrEmpty(a.Then)) effect.sprite = null;
+            else Show(effect, a.Then, "smoke", (int)(time * animations[a.Then].Fps));
 
             int order = -Mathf.RoundToInt(transform.position.y * 100);
             shadow.sortingOrder = ShadowOrder;
             turretShadow.sortingOrder = ShadowOrder + 1;
-            body.sortingOrder = order;
+            // The fallen lie under everyone still standing.
+            body.sortingOrder = down ? LyingOrder + order / 10 : order;
             turret.sortingOrder = order + 1;
             effect.sortingOrder = order + 2;
         }
@@ -154,9 +173,9 @@ namespace ToyArmy.Game
         /// <summary>A layer with fewer frames holds its last one, except effects, which end.</summary>
         void Show(SpriteRenderer target, string animation, string layer, int frame, bool endsEarly = false)
         {
-            Sprite[] frames = string.IsNullOrEmpty(animation) ? null : library.Frames(unit, animation, facing, layer);
+            Sprite[] frames = string.IsNullOrEmpty(animation) ? null : SpriteLibrary.Shared.Frames(unit, animation, facing, layer);
             if (frames == null || frames.Length == 0) { target.sprite = null; return; }
-            SpriteLibrary.Animation a = library[unit].Animations[animation];
+            SpriteLibrary.Animation a = SpriteLibrary.Shared[unit].Animations[animation];
             int i = a.Loop && a.Frames > 0 ? frame % a.Frames : frame;
             if (i >= frames.Length) i = endsEarly ? -1 : frames.Length - 1;
             target.sprite = i < 0 ? null : frames[i];

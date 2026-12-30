@@ -1,0 +1,76 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="BattleScreen.uss" />
+    <ui:VisualElement name="screen" class="screen">
+        <ui:VisualElement name="map" class="fill" />
+        <ui:VisualElement name="tags" class="fill" picking-mode="Ignore" />
+        <ui:VisualElement name="pops" class="fill" picking-mode="Ignore" />
+        <ui:VisualElement name="topBar" class="top-bar">
+            <ui:Label name="side" class="side green" text="Green to move" />
+            <ui:Label name="turn" class="turn" text="Turn 1 of 12" />
+            <ui:Label name="greenScore" class="score" text="Green 0" />
+            <ui:Label name="tanScore" class="score" text="Tan 0" />
+            <ui:Label name="flags" class="flags" text="Crossroads: nobody, 5" />
+        </ui:VisualElement>
+        <ui:VisualElement name="unitPanel" class="panel unit-panel">
+            <ui:Label name="unitName" class="heading green" text="Assault infantry" />
+            <ui:Label name="unitState" text="Marching" />
+            <ui:Label name="unitMen" text="1000 of 1000 men" />
+            <ui:Label name="unitPoints" text="13 of 13 points" />
+            <ui:Label name="unitRounds" text="8 of 8 rounds" />
+            <ui:VisualElement class="bar-row">
+                <ui:Label class="bar-name" text="Health" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="healthFill" class="bar-fill" /></ui:VisualElement>
+                <ui:Label name="healthValue" class="bar-value" text="80" />
+            </ui:VisualElement>
+            <ui:VisualElement class="bar-row">
+                <ui:Label class="bar-name" text="Organization" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="organizationFill" class="bar-fill" /></ui:VisualElement>
+                <ui:Label name="organizationValue" class="bar-value" text="80" />
+            </ui:VisualElement>
+            <ui:VisualElement class="bar-row">
+                <ui:Label class="bar-name" text="Morale" />
+                <ui:VisualElement class="bar"><ui:VisualElement name="moraleFill" class="bar-fill" /></ui:VisualElement>
+                <ui:Label name="moraleValue" class="bar-value" text="80" />
+            </ui:VisualElement>
+            <ui:Label name="hint" class="hint" text="Click a pale hex to move, or a red ring to attack." />
+            <ui:Button name="changeFormationButton" class="button" text="Change formation (F)" />
+            <ui:VisualElement class="button-row">
+                <ui:Button name="restButton" class="button third" text="Rest (R)" />
+                <ui:Button name="digInButton" class="button third" text="Dig in (D)" />
+                <ui:Button name="chargeButton" class="button third" text="Charge (C)" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="turnPanel" class="turn-panel">
+            <ui:Button name="undoButton" class="button" text="Undo (U)" />
+            <ui:Button name="nextButton" class="button" text="Next unit (N)" />
+            <ui:Button name="endTurnButton" class="button main" text="End turn (Enter)" />
+        </ui:VisualElement>
+        <ui:VisualElement name="forecast" class="panel forecast hidden" picking-mode="Ignore">
+            <ui:Label name="forecastText" picking-mode="Ignore" text="Attack Sniper" />
+        </ui:VisualElement>
+        <ui:Label name="banner" class="banner green hidden" picking-mode="Ignore" text="Green's turn" />
+        <ui:VisualElement name="title" class="fill cover">
+            <ui:Label class="title" text="Toy Army Battle" />
+            <ui:VisualElement class="panel card">
+                <ui:Label class="line" text="Two players, one computer. Green moves first, then Tan. You have 12 turns." />
+                <ui:Label class="line" text="Hold flags and beat enemy units to score. End your turn with a unit on a flag to take it." />
+                <ui:Label class="line" text="Click a unit, then a pale hex to move or a red ring to attack. Drag to look around, and scroll to zoom." />
+                <ui:Label class="line" text="Attack the same unit from opposite sides for a rear attack. Rest worn-out units, and keep them near the Commander." />
+            </ui:VisualElement>
+            <ui:Button name="startButton" class="button main big" text="Start the battle" />
+        </ui:VisualElement>
+        <ui:VisualElement name="ending" class="fill cover hidden">
+            <ui:Label name="endingTitle" class="title" text="Green wins" />
+            <ui:VisualElement class="panel card">
+                <ui:Label name="endingScores" class="line" text="Green: 0 points" />
+            </ui:VisualElement>
+            <ui:Button name="restartButton" class="button main big" text="Play again" />
+        </ui:VisualElement>
+        <ui:VisualElement name="problems" class="fill cover hidden">
+            <ui:Label class="title" text="This battle can't start" />
+            <ui:VisualElement class="panel card">
+                <ui:Label name="problemList" class="line" text="" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -14,13 +14,14 @@ namespace ToyArmy.EditorTools
     public static class WebBuild
     {
         const string Output = "Builds/Web";
-        const string ScenePath = "Assets/Scenes/Game.unity";
 
         [MenuItem("Toy Army/Build web version")]
         public static void Build()
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.WebGL, BuildTarget.WebGL))
                 throw new Exception("Web Build Support is not installed. Add it to this Unity version in Unity Hub: Installs, Manage, Add modules.");
+
+            BattleTools.Require(EditorSceneManager.OpenScene(BattleTools.FirstBattle));
 
             PlayerSettings.productName = "Toy Army Battle";
             PlayerSettings.WebGL.template = "PROJECT:ToyArmy";
@@ -32,7 +33,7 @@ namespace ToyArmy.EditorTools
 
             BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
-                scenes = new[] { Scene() },
+                scenes = new[] { BattleTools.FirstBattle },
                 locationPathName = Output,
                 target = BuildTarget.WebGL,
                 targetGroup = BuildTargetGroup.WebGL
@@ -42,18 +43,6 @@ namespace ToyArmy.EditorTools
             // Tells GitHub Pages to serve the files exactly as they are.
             File.WriteAllText(Path.Combine(Output, ".nojekyll"), "");
             Debug.Log($"Web version built in {Path.GetFullPath(Output)}, {report.summary.totalSize / 1000000} MB.");
-        }
-
-        /// <summary>The game starts itself in any scene, so an empty one is enough.</summary>
-        static string Scene()
-        {
-            if (!File.Exists(ScenePath))
-            {
-                Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
-                var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                if (!EditorSceneManager.SaveScene(scene, ScenePath)) throw new Exception("Could not save " + ScenePath);
-            }
-            return ScenePath;
         }
     }
 }

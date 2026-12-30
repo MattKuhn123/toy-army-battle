@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce6636f1cccf21fd0fa9ae2d0771227, type: 3}
+  m_Name: Assault infantry
+  m_EditorClassIdentifier: ToyArmy.Game::ToyArmy.Game.UnitTypeAsset
+  Rules:
+    Id: assault
+    Name: Assault infantry
+    Men: 1000
+    PointsPerTurn: 13
+    WeaponPower: 65
+    HandToHand: 82
+    Rounds: 8
+    Guns: 0
+    GunPowerByRange: 
+    FiresFromDistance: 0
+    IsCommander: 0
+    Formations:
+    - Name: marching
+      Move:
+        Grass: 3
+        Forest: 6
+        Town: 3
+        Knoll: 8
+      Road: 2
+      Change:
+        Grass: 3
+        Forest: 4
+        Town: 5
+        Knoll: 6
+      Attack: 0
+      ChangesToAttack: 1
+      CanCharge: 0
+      CombatReady: 0
+      CanBeSurprised: 1
+      FirePercent: 100
+      OrganizationLostDefending: 8
+      HealthLostDefending: 14
+      HealthFromRest: 8
+      OrganizationFromRest: 8
+      Art: assault
+      Figures: 7
+      MoveAnimation: march
+      StillAnimation: march
+      StillAnimationPlays: 0
+      FireAnimation: fire_stand
+    - Name: combat
+      Move:
+        Grass: 4
+        Forest: 8
+        Town: 8
+        Knoll: 9
+      Road: 0
+      Change:
+        Grass: 4
+        Forest: 5
+        Town: 6
+        Knoll: 7
+      Attack: 7
+      ChangesToAttack: 0
+      CanCharge: 1
+      CombatReady: 1
+      CanBeSurprised: 0
+      FirePercent: 100
+      OrganizationLostDefending: 4
+      HealthLostDefending: 7
+      HealthFromRest: 7
+      OrganizationFromRest: 7
+      Art: assault
+      Figures: 7
+      MoveAnimation: run
+      StillAnimation: stand_aim
+      StillAnimationPlays: 0
+      FireAnimation: fire_stand

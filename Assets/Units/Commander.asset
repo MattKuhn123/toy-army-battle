@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ce6636f1cccf21fd0fa9ae2d0771227, type: 3}
+  m_Name: Commander
+  m_EditorClassIdentifier: ToyArmy.Game::ToyArmy.Game.UnitTypeAsset
+  Rules:
+    Id: commander
+    Name: Commander
+    Men: 50
+    PointsPerTurn: 18
+    WeaponPower: 15
+    HandToHand: 95
+    Rounds: 6
+    Guns: 0
+    GunPowerByRange: 
+    FiresFromDistance: 0
+    IsCommander: 1
+    Formations:
+    - Name: moving
+      Move:
+        Grass: 3
+        Forest: 6
+        Town: 3
+        Knoll: 8
+      Road: 2
+      Change:
+        Grass: 6
+        Forest: 7
+        Town: 8
+        Knoll: 9
+      Attack: 0
+      ChangesToAttack: 0
+      CanCharge: 0
+      CombatReady: 0
+      CanBeSurprised: 0
+      FirePercent: 0
+      OrganizationLostDefending: 8
+      HealthLostDefending: 14
+      HealthFromRest: 8
+      OrganizationFromRest: 8
+      Art: commander
+      Figures: 1
+      MoveAnimation: march
+      StillAnimation: march
+      StillAnimationPlays: 0
+      FireAnimation: 
+    - Name: established
+      Move:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
+      Road: 0
+      Change:
+        Grass: 7
+        Forest: 8
+        Town: 9
+        Knoll: 10
+      Attack: 0
+      ChangesToAttack: 0
+      CanCharge: 0
+      CombatReady: 0
+      CanBeSurprised: 0
+      FirePercent: 0
+      OrganizationLostDefending: 4
+      HealthLostDefending: 7
+      HealthFromRest: 7
+      OrganizationFromRest: 7
+      Art: commander
+      Figures: 1
+      MoveAnimation: march
+      StillAnimation: map
+      StillAnimationPlays: 1
+      FireAnimation: 

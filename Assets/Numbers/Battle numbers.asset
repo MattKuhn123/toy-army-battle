@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 977cc57ca43a6aa70e4f2c8a0cf2bda7, type: 3}
+  m_Name: Battle numbers
+  m_EditorClassIdentifier: ToyArmy.Game::ToyArmy.Game.BattleNumbersAsset
+  Rules:
+    Terrains:
+    - Terrain: 0
+      Cover: 0
+      CoverDugIn: 2
+      CanDigIn: 1
+    - Terrain: 1
+      Cover: 2
+      CoverDugIn: 5
+      CanDigIn: 1
+    - Terrain: 2
+      Cover: 4
+      CoverDugIn: 4
+      CanDigIn: 0
+    - Terrain: 3
+      Cover: 4
+      CoverDugIn: 8
+      CanDigIn: 1
+    StartingHealth: 80
+    StartingOrganization: 80
+    StartingMorale: 80
+    LossPercentOfFirepower: 10
+    LossPercentLessPerCover: 8
+    LeastLossPercent: 25
+    DicePercent: 15
+    MostOfTargetPercent: 15
+    DestroyedBelowPercent: 10
+    GunFactor: 4
+    OneLevelHigherPercent: 10
+    TwoLevelsHigherPercent: 40
+    RearAttackPercent: 50
+    WeakReplyPercent: 50
+    LessReplyPerAttackPercent: 15
+    LeastReplyPercent: 25
+    OrganizationLostAttacking: 1
+    HealthLostAttacking: 2
+    MoraleLostPerVolley: 3
+    MoraleLostPerPercentOfMen: 2
+    MoraleToAttack: 45
+    MoraleToCharge: 70
+    RetreatBelowMorale: 40
+    RoutBelowMorale: 20
+    RetreatHexes: 2
+    RoutHexes: 3
+    MoraleRegainedRouted: 10
+    MoraleRegainedNearCommander: 20
+    MoraleFromRest: 10
+    RoundsFromRest: 4
+    HealthFromDiggingIn: 5
+    OrganizationFromDiggingIn: 5
+    CommanderNear: 3
+    CommanderFar: 8
+    CommanderFirePercent: 10
+    CommanderOrganization: 10
+    FlagStartValue: 5
+    FlagGrowthPercent: 5
+    FlagMostValue: 100
+    FlagEnemyNear: 3
+    PointsPerEnemyLost: 1
+    PointsPerOwnLost: 0.75
+    PointsEnemyRetreats: 0.2
+    PointsEnemyRouts: 0.3
+    PointsEnemyDestroyed: 0.4
+    PointsOwnRetreats: 0.1
+    PointsOwnRouts: 0.15
+    PointsOwnDestroyed: 0.2
+    FightingPointsPerVictoryPoint: 5
+    LeadForMinorWin: 75
+    LeadForMajorWin: 250
+  GrassColor: {r: 0.56, g: 0.66, b: 0.38, a: 1}
+  ForestColor: {r: 0.3, g: 0.45, b: 0.27, a: 1}
+  TownColor: {r: 0.72, g: 0.62, b: 0.52, a: 1}
+  KnollColor: {r: 0.58, g: 0.57, b: 0.54, a: 1}
+  RoadColor: {r: 0.8, g: 0.72, b: 0.52, a: 1}
+  HillsideColor: {r: 0.36, g: 0.32, b: 0.24, a: 1}

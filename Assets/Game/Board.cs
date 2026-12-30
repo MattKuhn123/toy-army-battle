@@ -4,77 +4,124 @@ using UnityEngine;
 
 namespace ToyArmy.Game
 {
-    /// <summary>Draws the map as plain colored hexes, until there is terrain art.</summary>
+    /// <summary>Draws the map as plain colored hexes, until there is terrain art. Also in the Scene view, where it can be painted.</summary>
+    [ExecuteAlways]
     public sealed class Board : MonoBehaviour
     {
         const int GroundOrder = -30000;
         const int MarkOrder = -25000;
 
+        [Tooltip("The map to draw. Select this object and use the brush below to paint it.")]
+        public MapAsset Asset;
+        [Tooltip("The colors come from here.")]
+        public BattleNumbersAsset Numbers;
+
         Map map;
         Material material;
-        MeshRenderer marks;
+        MeshRenderer ground, marks;
+        int drawn = -1;
 
-        static readonly Dictionary<string, Color> Colors = new Dictionary<string, Color>
-        {
-            ["grass"] = new Color(0.56f, 0.66f, 0.38f),
-            ["forest"] = new Color(0.30f, 0.45f, 0.27f),
-            ["town"] = new Color(0.72f, 0.62f, 0.52f),
-            ["knoll"] = new Color(0.58f, 0.57f, 0.54f)
-        };
-        static readonly Color RoadColor = new Color(0.80f, 0.72f, 0.52f);
-        static readonly Color SideColor = new Color(0.36f, 0.32f, 0.24f);
+        /// <summary>The map as it is now. Null when it can't be read.</summary>
+        public Map Map { get { if (map == null) Redraw(); return map; } }
 
-        public void Setup(Map m)
+        static int Changes => MapAsset.Changes + BattleNumbersAsset.Changes;
+
+        void OnEnable() => Redraw();
+        void OnValidate() => drawn = -1;
+
+        void OnDisable()
         {
-            map = m;
-            material = new Material(Shader.Find("Sprites/Default"));
+            Scrap(ground);
+            Scrap(marks);
+            ground = marks = null;
+            if (material != null) DestroyImmediate(material);
+        }
+
+        void Update()
+        {
+            if (!Application.isPlaying && drawn != Changes) Redraw();
+        }
+
+        public void Redraw()
+        {
+            drawn = Changes;
+            if (Asset == null || Numbers == null) { map = null; return; }
+            try { map = Asset.Read(); }
+            catch (System.FormatException problem)
+            {
+                map = null;
+                Debug.LogError($"{Asset.name}: {problem.Message}", Asset);
+                return;
+            }
+            if (material == null) material = new Material(Shader.Find("Sprites/Default")) { hideFlags = HideFlags.DontSave };
+            if (ground == null) ground = Renderer("ground", GroundOrder);
+            if (marks == null) marks = Renderer("marks", MarkOrder);
+            Draw(ground, Ground());
+        }
+
+        Shape Ground()
+        {
             // Far hexes first, so near hills cover what is behind them.
-            var order = new List<Hex>(m.Hexes);
+            var order = new List<Hex>(map.Hexes);
             order.Sort((a, b) => HexLayout.Center(b).y.CompareTo(HexLayout.Center(a).y));
-            var ground = new Shape();
+            var shape = new Shape();
             foreach (Hex h in order)
             {
-                Tile tile = m[h];
+                Tile tile = map[h];
                 Vector3 c = HexLayout.Center(h, tile.Height);
-                Color color = Colors[tile.Terrain] * (1 + 0.08f * tile.Height);
+                Color color = Numbers.ColorOf(tile.Terrain) * (1 + 0.08f * tile.Height);
                 color.a = 1;
-                if (tile.Height > 0) ground.Skirt(c, tile.Height * HexLayout.LevelHeight, SideColor);
-                ground.Fill(c, 1f, color * 0.86f + new Color(0, 0, 0, 0.14f));
-                ground.Fill(c, 0.97f, color);
+                if (tile.Height > 0) shape.Skirt(c, tile.Height * HexLayout.LevelHeight, Numbers.HillsideColor);
+                shape.Fill(c, 1f, color * 0.86f + new Color(0, 0, 0, 0.14f));
+                shape.Fill(c, 0.97f, color);
             }
             foreach (Hex h in order)
             {
-                if (!m[h].Road) continue;
+                if (!map[h].Road) continue;
                 foreach (Hex n in h.Neighbors())
-                    if (m.Contains(n) && m[n].Road)
+                    if (map.Contains(n) && map[n].Road)
                     {
-                        Vector3 a = HexLayout.Center(h, m[h].Height), b = HexLayout.Center(n, m[n].Height);
-                        ground.Line(a, (a + b) / 2, 0.55f, RoadColor);
+                        Vector3 a = HexLayout.Center(map, h), b = HexLayout.Center(map, n);
+                        shape.Line(a, (a + b) / 2, 0.55f, Numbers.RoadColor);
                     }
             }
-            Renderer("ground", ground.ToMesh(), GroundOrder);
-            marks = Renderer("marks", new Mesh(), MarkOrder);
+            return shape;
         }
 
         /// <summary>Lightens the hexes a unit can reach and rings the selected one.</summary>
         public void Mark(Hex? selected, IEnumerable<Hex> reachable, IEnumerable<Hex> targets)
         {
             var shape = new Shape();
-            foreach (Hex h in reachable) shape.Fill(HexLayout.Center(h, map[h].Height), 0.9f, new Color(1, 1, 1, 0.28f));
-            foreach (Hex h in targets) shape.Ring(HexLayout.Center(h, map[h].Height), new Color(0.85f, 0.2f, 0.15f, 0.9f));
-            if (selected is Hex s) shape.Ring(HexLayout.Center(s, map[s].Height), Color.white);
-            marks.GetComponent<MeshFilter>().sharedMesh = shape.ToMesh();
+            foreach (Hex h in reachable) shape.Fill(HexLayout.Center(map, h), 0.9f, new Color(1, 1, 1, 0.28f));
+            foreach (Hex h in targets) shape.Ring(HexLayout.Center(map, h), new Color(0.85f, 0.2f, 0.15f, 0.9f));
+            if (selected is Hex s) shape.Ring(HexLayout.Center(map, s), Color.white);
+            Draw(marks, shape);
         }
 
-        MeshRenderer Renderer(string label, Mesh mesh, int order)
+        MeshRenderer Renderer(string label, int order)
         {
-            var o = new GameObject(label);
+            // Made again whenever the scene opens, so it isn't saved. Hidden, so a click selects the Map itself.
+            var o = new GameObject(label) { hideFlags = HideFlags.HideAndDontSave };
             o.transform.SetParent(transform, false);
-            o.AddComponent<MeshFilter>().sharedMesh = mesh;
+            o.AddComponent<MeshFilter>();
             var r = o.AddComponent<MeshRenderer>();
             r.sharedMaterial = material;
             r.sortingOrder = order;
             return r;
+        }
+
+        static void Draw(MeshRenderer target, Shape shape)
+        {
+            var filter = target.GetComponent<MeshFilter>();
+            if (filter.sharedMesh != null) DestroyImmediate(filter.sharedMesh);
+            filter.sharedMesh = shape.ToMesh();
+        }
+
+        static void Scrap(MeshRenderer old)
+        {
+            if (old == null) return;
+            DestroyImmediate(old.GetComponent<MeshFilter>().sharedMesh);
+            DestroyImmediate(old.gameObject);
         }
 
         sealed class Shape
@@ -124,7 +171,7 @@ namespace ToyArmy.Game
 
             public Mesh ToMesh()
             {
-                var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+                var mesh = new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32, hideFlags = HideFlags.DontSave };
                 mesh.SetVertices(points);
                 mesh.SetColors(colors);
                 mesh.SetTriangles(triangles, 0);

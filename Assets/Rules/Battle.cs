@@ -4,38 +4,86 @@ using System.Linq;
 
 namespace ToyArmy.Rules
 {
-    /// <summary>The state of a battle and the orders that change it. Rule codes refer to the spec.</summary>
-    public sealed class Battle
+    /// <summary>
+    /// The state of a battle and the orders that change it: turns, movement, formations and rest.
+    /// Fighting is in Battle.Fighting.cs, morale in Battle.Morale.cs, scoring in Battle.Scoring.cs.
+    /// Rule codes refer to the spec.
+    /// </summary>
+    public sealed partial class Battle
     {
         public Map Map { get; }
+        public BattleNumbers Numbers { get; }
         public List<Unit> Units { get; } = new List<Unit>();
+        public List<Flag> Flags { get; } = new List<Flag>();
         public Side Active { get; private set; } = Side.Green;
         public int Turn { get; private set; } = 1;
+        public int LastTurn { get; }
+        public bool Over { get; private set; }
+        /// <summary>Every order given so far. The same orders on the same setup and seed give the same battle.</summary>
+        public List<Order> Orders { get; } = new List<Order>();
 
         const int SteepestClimb = 2; // MOVE-1
+        const int Most = 99;         // MORALE-1
 
-        // TURN-2: enough to put the last move or formation change back.
+        Dice dice;
+
+        // TURN-2: enough to put the last order back, unless it was an attack.
         Unit undoUnit;
-        Hex undoPosition;
-        Direction undoFacing;
-        int undoPoints;
-        int undoFormation;
+        Unit undoCopy;
 
-        public Battle(Map map) { Map = map; }
+        public Battle(Map map, BattleNumbers numbers, int lastTurn = 12, uint seed = 1)
+        {
+            Map = map; Numbers = numbers; LastTurn = lastTurn;
+            dice = new Dice(seed);
+        }
 
-        public Unit UnitAt(Hex h) => Units.FirstOrDefault(u => u.Position == h);
+        public Unit Add(string id, UnitType type, Side side, Hex at, int formation = 0)
+        {
+            if (!Map.Contains(at)) throw new ArgumentException($"{id} is off the map at {at}.");
+            if (UnitAt(at) != null) throw new ArgumentException($"{id} and {UnitAt(at).Id} share the hex {at}.");
+            var unit = new Unit(id, type, side, at)
+            {
+                FormationIndex = formation,
+                Health = Numbers.StartingHealth,
+                Organization = Numbers.StartingOrganization,
+                Morale = Numbers.StartingMorale
+            };
+            Units.Add(unit);
+            return unit;
+        }
+
+        public Unit UnitAt(Hex h) => Units.FirstOrDefault(u => !u.Gone && u.Position == h);
+        public IEnumerable<Unit> Standing(Side side) => Units.Where(u => !u.Gone && u.Side == side);
+        public static Side Other(Side side) => side == Side.Green ? Side.Tan : Side.Green;
 
         /// <summary>TURN-1: green moves, then tan. A side's units get full points when its turn starts.</summary>
-        public void EndTurn()
+        public List<BattleEvent> EndTurn()
         {
-            if (Active == Side.Tan) Turn++;
-            Active = Active == Side.Green ? Side.Tan : Side.Green;
-            foreach (Unit u in Units.Where(u => u.Side == Active))
+            RequireRunning();
+            Orders.Add(new Order { Kind = OrderKind.EndTurn });
+            var events = new List<BattleEvent>();
+            undoUnit = null;
+            TakeFlags(events);
+            if (Active == Side.Tan)
             {
-                u.Points = u.Type.Points;
+                PayFlags();
+                if (Turn >= LastTurn)
+                {
+                    Finish(events);
+                    return events;
+                }
+                Turn++;
+            }
+            Active = Other(Active);
+            foreach (Unit u in Units) u.AttackedFrom.Clear();
+            foreach (Unit u in Standing(Active))
+            {
+                u.Points = u.Type.PointsPerTurn;
                 u.TurnStart = u.Position;
             }
-            undoUnit = null;
+            RunRouted(events);
+            CheckSidesLeft(events);
+            return events;
         }
 
         /// <summary>MOVE-1 and MOVE-2: points to step into a neighboring hex, or null if the unit can't.</summary>
@@ -45,14 +93,15 @@ namespace ToyArmy.Rules
             Tile a = Map[from], b = Map[to];
             int climb = Math.Abs(a.Height - b.Height);
             if (climb > SteepestClimb) return null;
-            if (!unit.Formation.Move.TryGetValue(b.Terrain, out int cost)) return null;
+            int cost = unit.Formation.Move[b.Terrain];
+            if (cost == 0) return null;
             if (a.Road && b.Road && unit.Formation.Road > 0) cost = unit.Formation.Road;
             return cost + climb;
         }
 
         /// <summary>MOVE-4: whether an enemy of this unit controls the hex.</summary>
         public bool IsControlled(Unit unit, Hex h) =>
-            Units.Any(e => e.Side != unit.Side && e.Formation.Controls && e.Position.DistanceTo(h) == 1);
+            Units.Any(e => !e.Gone && !e.Routed && e.Side != unit.Side && e.Formation.CombatReady && e.Position.DistanceTo(h) == 1);
 
         /// <summary>Every hex the unit can stop in this turn, with the cheapest path to it.</summary>
         public Dictionary<Hex, MovePath> Reachable(Unit unit)
@@ -87,61 +136,140 @@ namespace ToyArmy.Rules
 
         public MovePath Move(Unit unit, Hex target)
         {
-            RequireActive(unit);
+            RequireOrders(unit);
             if (!Reachable(unit).TryGetValue(target, out MovePath path))
                 throw new InvalidOperationException($"{unit.Type.Name} can't reach {target}.");
             Remember(unit);
-            Hex before = path.Hexes.Count > 1 ? path.Hexes[path.Hexes.Count - 2] : unit.Position;
-            unit.Facing = before.DirectionTo(target);
-            unit.Position = target;
+            Log(OrderKind.Move, unit, target);
             unit.Points -= path.Cost;
+            Follow(unit, path.Hexes);
             return path;
         }
 
-        /// <summary>FORM-1: points to change formation here, or null if the unit has only one.</summary>
-        public int? ChangeCost(Unit unit) =>
-            unit.Type.Formations.Count > 1 && unit.Formation.Change.TryGetValue(Map[unit.Position].Terrain, out int cost)
-                ? cost : (int?)null;
+        static void Follow(Unit unit, IReadOnlyList<Hex> path)
+        {
+            foreach (Hex h in path)
+            {
+                unit.Facing = unit.Position.DirectionTo(h);
+                unit.Position = h;
+                unit.DugIn = false; // REST-2
+            }
+        }
 
-        public bool CanChangeFormation(Unit unit) => ChangeCost(unit) is int cost && cost <= unit.Points;
+        /// <summary>FORM-1: points to change formation here, or null if the unit has only one.</summary>
+        public int? ChangeCost(Unit unit)
+        {
+            int cost = unit.Formation.Change[Map[unit.Position].Terrain];
+            return unit.Type.Formations.Length > 1 && cost > 0 ? cost : (int?)null;
+        }
+
+        public bool CanChangeFormation(Unit unit) => MayOrder(unit) && ChangeCost(unit) is int cost && cost <= unit.Points;
 
         public void ChangeFormation(Unit unit)
         {
-            RequireActive(unit);
+            RequireOrders(unit);
             if (!CanChangeFormation(unit)) throw new InvalidOperationException($"{unit.Type.Name} can't change formation now.");
             Remember(unit);
+            Log(OrderKind.ChangeFormation, unit, unit.Position);
             unit.Points -= ChangeCost(unit).Value;
-            unit.FormationIndex = (unit.FormationIndex + 1) % unit.Type.Formations.Count;
+            NextFormation(unit);
         }
 
-        public bool CanUndo => undoUnit != null;
+        static void NextFormation(Unit unit)
+        {
+            unit.FormationIndex = (unit.FormationIndex + 1) % unit.Type.Formations.Length;
+            unit.DugIn = false;
+        }
 
-        /// <summary>TURN-2: takes back the last move or formation change.</summary>
+        /// <summary>REST-1: only a unit that has done nothing yet this turn.</summary>
+        public bool CanRest(Unit unit) => MayOrder(unit) && unit.Unspent;
+
+        public void Rest(Unit unit)
+        {
+            RequireOrders(unit);
+            if (!CanRest(unit)) throw new InvalidOperationException($"{unit.Type.Name} has already spent points this turn.");
+            Remember(unit);
+            Log(OrderKind.Rest, unit, unit.Position);
+            unit.Points = 0;
+            unit.Health = Math.Min(Most, unit.Health + unit.Formation.HealthFromRest);
+            unit.Organization = Math.Min(Most, unit.Organization + unit.Formation.OrganizationFromRest);
+            unit.Morale = Math.Min(Most, unit.Morale + Numbers.MoraleFromRest);
+            unit.Rounds = Math.Min(unit.Type.Rounds, unit.Rounds + Numbers.RoundsFromRest);
+        }
+
+        /// <summary>REST-2: takes the whole turn, and not in towns.</summary>
+        public bool CanDigIn(Unit unit) =>
+            MayOrder(unit) && unit.Unspent && !unit.DugIn && unit.Formation.CombatReady && Numbers[Map[unit.Position].Terrain].CanDigIn;
+
+        public void DigIn(Unit unit)
+        {
+            RequireOrders(unit);
+            if (!CanDigIn(unit)) throw new InvalidOperationException($"{unit.Type.Name} can't dig in now.");
+            Remember(unit);
+            Log(OrderKind.DigIn, unit, unit.Position);
+            unit.Points = 0;
+            unit.DugIn = true;
+            unit.Health = Math.Min(Most, unit.Health + Numbers.HealthFromDiggingIn);
+            unit.Organization = Math.Min(Most, unit.Organization + Numbers.OrganizationFromDiggingIn);
+        }
+
+        public bool CanUndo => undoUnit != null && !Over;
+
+        /// <summary>TURN-2: takes back the last move, formation change, rest or digging in.</summary>
         public Unit Undo()
         {
-            if (undoUnit == null) throw new InvalidOperationException("There is nothing to undo.");
+            if (!CanUndo) throw new InvalidOperationException("There is nothing to undo.");
             Unit unit = undoUnit;
-            unit.Position = undoPosition;
-            unit.Facing = undoFacing;
-            unit.Points = undoPoints;
-            unit.FormationIndex = undoFormation;
+            unit.Restore(undoCopy);
             undoUnit = null;
+            Orders.RemoveAt(Orders.Count - 1);
             return unit;
         }
 
         void Remember(Unit unit)
         {
             undoUnit = unit;
-            undoPosition = unit.Position;
-            undoFacing = unit.Facing;
-            undoPoints = unit.Points;
-            undoFormation = unit.FormationIndex;
+            undoCopy = unit.Copy();
         }
 
-        void RequireActive(Unit unit)
+        void Log(OrderKind kind, Unit unit, Hex target) =>
+            Orders.Add(new Order { Kind = kind, Unit = Units.IndexOf(unit), Column = target.Column, Row = target.Row });
+
+        /// <summary>Gives one logged order again.</summary>
+        public void Give(Order order)
         {
-            if (unit.Side != Active) throw new InvalidOperationException($"It is not {unit.Side}'s turn.");
+            Hex target = Hex.FromColumnRow(order.Column, order.Row);
+            switch (order.Kind)
+            {
+                case OrderKind.Move: Move(Units[order.Unit], target); break;
+                case OrderKind.ChangeFormation: ChangeFormation(Units[order.Unit]); break;
+                case OrderKind.Rest: Rest(Units[order.Unit]); break;
+                case OrderKind.DigIn: DigIn(Units[order.Unit]); break;
+                case OrderKind.Attack: Attack(Units[order.Unit], UnitAt(target), false); break;
+                case OrderKind.Charge: Attack(Units[order.Unit], UnitAt(target), true); break;
+                default: EndTurn(); break;
+            }
         }
+
+        /// <summary>Whether the unit takes orders now. A routed unit doesn't (MORALE-2).</summary>
+        public bool MayOrder(Unit unit) => !Over && !unit.Gone && !unit.Routed && unit.Side == Active;
+
+        void RequireRunning()
+        {
+            if (Over) throw new InvalidOperationException("The battle is over.");
+        }
+
+        void RequireOrders(Unit unit)
+        {
+            RequireRunning();
+            if (unit.Side != Active) throw new InvalidOperationException($"It is not {unit.Side}'s turn.");
+            if (!MayOrder(unit)) throw new InvalidOperationException($"{unit.Type.Name} doesn't take orders now.");
+        }
+
+        /// <summary>Everything that matters about the state, to compare two battles.</summary>
+        public string Describe() =>
+            $"turn {Turn} {Active} over {Over} green {Score(Side.Green).Total} tan {Score(Side.Tan).Total}\n" +
+            string.Join("\n", Units.Select(u => u.ToString())) + "\n" + string.Join("\n", Flags.Select(f => f.ToString()));
     }
 
     public sealed class MovePath
@@ -149,5 +277,67 @@ namespace ToyArmy.Rules
         public readonly IReadOnlyList<Hex> Hexes;
         public readonly int Cost;
         public MovePath(IReadOnlyList<Hex> hexes, int cost) { Hexes = hexes; Cost = cost; }
+    }
+
+    public enum OrderKind { Move, ChangeFormation, Rest, DigIn, Attack, Charge, EndTurn }
+
+    [Serializable]
+    public sealed class Order
+    {
+        public OrderKind Kind;
+        public int Unit;
+        public int Column;
+        public int Row;
+    }
+
+    public enum EventKind { FormationChanged, Volley, HandToHand, Retreated, Routed, Destroyed, Surrendered, LeftMap, Advanced, Rallied, FlagTaken, BattleOver }
+
+    /// <summary>One thing that happened while an order was carried out, in order, so the screen can show it.</summary>
+    public sealed class BattleEvent
+    {
+        public EventKind Kind;
+        Unit unit;
+        /// <summary>Who it happened to. For a volley, who was hit.</summary>
+        public Unit Unit
+        {
+            get => unit;
+            set
+            {
+                // Later events may change the unit again, so keep how it was at this moment.
+                unit = value;
+                MenLeft = value.Men;
+                Formation = value.FormationIndex;
+            }
+        }
+        /// <summary>Who fired.</summary>
+        public Unit Shooter;
+        public int Losses;
+        public int MenLeft { get; private set; }
+        public int Formation { get; private set; }
+        public Hex From;
+        public IReadOnlyList<Hex> Path = new Hex[0];
+        public Flag Flag;
+    }
+
+    /// <summary>A small random number maker that gives the same rolls on every computer.</summary>
+    struct Dice
+    {
+        uint state;
+        public Dice(uint seed) { state = seed; }
+
+        uint Next()
+        {
+            unchecked
+            {
+                state += 0x9E3779B9;
+                uint z = state;
+                z = (z ^ (z >> 16)) * 0x21F0AAAD;
+                z = (z ^ (z >> 15)) * 0x735A2D97;
+                return z ^ (z >> 15);
+            }
+        }
+
+        /// <summary>From -percent to +percent, as a multiplier around 1.</summary>
+        public double Shift(int percent) => 1 + ((int)(Next() % (uint)(2 * percent + 1)) - percent) / 100.0;
     }
 }

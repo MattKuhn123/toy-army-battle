@@ -4,33 +4,177 @@ using System.Collections.Generic;
 namespace ToyArmy.Rules
 {
     public enum Side { Green, Tan }
+    public enum Terrain { Grass, Forest, Town, Knoll }
+
+    /// <summary>A number of points for each terrain. 0 means it can't be done there.</summary>
+    [Serializable]
+    public sealed class TerrainCosts
+    {
+        public int Grass;
+        public int Forest;
+        public int Town;
+        public int Knoll;
+
+        public int this[Terrain t]
+        {
+            get
+            {
+                switch (t)
+                {
+                    case Terrain.Grass: return Grass;
+                    case Terrain.Forest: return Forest;
+                    case Terrain.Town: return Town;
+                    default: return Knoll;
+                }
+            }
+        }
+    }
 
     /// <summary>One shape a unit can take: marching or combat, mounted or dismounted, moving or deployed.</summary>
+    [Serializable]
     public sealed class Formation
     {
         public string Name = "";
-        /// <summary>Points to enter each terrain. A terrain that is missing can't be entered.</summary>
-        public Dictionary<string, int> Move = new Dictionary<string, int>();
+        /// <summary>Points to enter each terrain.</summary>
+        public TerrainCosts Move = new TerrainCosts();
         /// <summary>Points to enter a hex along a road. 0 means roads give no help in this formation.</summary>
         public int Road;
         /// <summary>Points to change out of this formation, by the terrain the unit stands on.</summary>
-        public Dictionary<string, int> Change = new Dictionary<string, int>();
-        /// <summary>Whether the unit controls the hexes around it (rule MOVE-4).</summary>
-        public bool Controls;
+        public TerrainCosts Change = new TerrainCosts();
+        /// <summary>Points to attack a unit on grass. 0 means it can't attack in this formation.</summary>
+        public int Attack;
+        /// <summary>Changes to the next formation, and pays for it, when ordered to attack.</summary>
+        public bool ChangesToAttack;
+        public bool CanCharge;
+        /// <summary>Controls the hexes around it (MOVE-4), gets cover, and can dig in.</summary>
+        public bool CombatReady;
+        /// <summary>Attackers fire first at this formation (FIGHT-6).</summary>
+        public bool CanBeSurprised;
+        /// <summary>Firepower in this formation, in percent. 0 means it can't fire.</summary>
+        public int FirePercent = 100;
+        public int OrganizationLostDefending;
+        public int HealthLostDefending;
+        public int HealthFromRest;
+        public int OrganizationFromRest;
         /// <summary>Which art to show.</summary>
         public string Art = "";
+        /// <summary>How many figures stand on the hex at full strength.</summary>
+        public int Figures = 1;
         public string MoveAnimation = "";
         public string StillAnimation = "";
+        /// <summary>Keeps the still animation running, instead of showing its first picture.</summary>
+        public bool StillAnimationPlays;
         public string FireAnimation = "";
+
+        public bool CanMove => Move.Grass > 0;
     }
 
+    [Serializable]
     public sealed class UnitType
     {
         public string Id = "";
         public string Name = "";
-        public int Points;
-        public int Range;
-        public List<Formation> Formations = new List<Formation>();
+        public int Men;
+        public int PointsPerTurn;
+        public int WeaponPower;
+        public int HandToHand;
+        public int Rounds;
+        /// <summary>Guns when at full strength. 0 for units that fight with rifles.</summary>
+        public int Guns;
+        /// <summary>Power per gun at 1 hex, 2 hexes and so on. Empty for units that fight with rifles.</summary>
+        public int[] GunPowerByRange = new int[0];
+        /// <summary>Shoots without closing in: gets no return fire and never advances (FIGHT-4).</summary>
+        public bool FiresFromDistance;
+        public bool IsCommander;
+        public Formation[] Formations = new Formation[0];
+
+        public int Range => Guns > 0 ? GunPowerByRange.Length : 1;
+    }
+
+    [Serializable]
+    public sealed class TerrainRules
+    {
+        public Terrain Terrain;
+        public int Cover;
+        public int CoverDugIn;
+        public bool CanDigIn = true;
+    }
+
+    /// <summary>The numbers behind the fighting. The spec says where each comes from.</summary>
+    [Serializable]
+    public sealed class BattleNumbers
+    {
+        public TerrainRules[] Terrains = new TerrainRules[0];
+
+        public int StartingHealth = 80;
+        public int StartingOrganization = 80;
+        public int StartingMorale = 80;
+
+        public int LossPercentOfFirepower = 10;
+        public int LossPercentLessPerCover = 8;
+        public int LeastLossPercent = 25;
+        public int DicePercent = 15;
+        public int MostOfTargetPercent = 15;
+        public int DestroyedBelowPercent = 10;
+        public int GunFactor = 4;
+
+        public int OneLevelHigherPercent = 10;
+        public int TwoLevelsHigherPercent = 40;
+        public int RearAttackPercent = 50;
+        public int WeakReplyPercent = 50;
+        public int LessReplyPerAttackPercent = 15;
+        public int LeastReplyPercent = 25;
+
+        public int OrganizationLostAttacking = 1;
+        public int HealthLostAttacking = 2;
+        public int MoraleLostPerVolley = 3;
+        public int MoraleLostPerPercentOfMen = 2;
+
+        public int MoraleToAttack = 45;
+        public int MoraleToCharge = 70;
+        public int RetreatBelowMorale = 40;
+        public int RoutBelowMorale = 20;
+        public int RetreatHexes = 2;
+        public int RoutHexes = 3;
+        public int MoraleRegainedRouted = 10;
+        public int MoraleRegainedNearCommander = 20;
+
+        public int MoraleFromRest = 10;
+        public int RoundsFromRest = 4;
+        public int HealthFromDiggingIn = 5;
+        public int OrganizationFromDiggingIn = 5;
+
+        public int CommanderNear = 3;
+        public int CommanderFar = 8;
+        public int CommanderFirePercent = 10;
+        public int CommanderOrganization = 10;
+
+        public int FlagStartValue = 5;
+        public int FlagGrowthPercent = 5;
+        public int FlagMostValue = 100;
+        public int FlagEnemyNear = 3;
+
+        public float PointsPerEnemyLost = 1f;
+        public float PointsPerOwnLost = 0.75f;
+        public float PointsEnemyRetreats = 0.2f;
+        public float PointsEnemyRouts = 0.3f;
+        public float PointsEnemyDestroyed = 0.4f;
+        public float PointsOwnRetreats = 0.1f;
+        public float PointsOwnRouts = 0.15f;
+        public float PointsOwnDestroyed = 0.2f;
+        /// <summary>How many points from fighting make one victory point.</summary>
+        public float FightingPointsPerVictoryPoint = 5f;
+        public int LeadForMinorWin = 75;
+        public int LeadForMajorWin = 250;
+
+        public TerrainRules this[Terrain t]
+        {
+            get
+            {
+                foreach (TerrainRules r in Terrains) if (r.Terrain == t) return r;
+                throw new InvalidOperationException($"The battle numbers don't mention {t}.");
+            }
+        }
     }
 
     public sealed class Unit
@@ -44,78 +188,58 @@ namespace ToyArmy.Rules
         public Direction Facing;
         public int Points;
         public int FormationIndex;
+        public int Men;
+        public int Rounds;
+        public int Health;
+        public int Organization;
+        public int Morale;
+        public bool DugIn;
+        public bool Routed;
+        /// <summary>The sides this unit was attacked from this turn, from the next hex (FIGHT-5 and FIGHT-7).</summary>
+        public List<Direction> AttackedFrom = new List<Direction>();
+        /// <summary>Destroyed, surrendered or run off the map.</summary>
+        public bool Gone;
+
         public Formation Formation => Type.Formations[FormationIndex];
+        public bool Unspent => Points == Type.PointsPerTurn;
 
         public Unit(string id, UnitType type, Side side, Hex position)
         {
             Id = id; Type = type; Side = side; Position = position; TurnStart = position;
-            Points = type.Points;
+            Points = type.PointsPerTurn;
+            Men = type.Men;
+            Rounds = type.Rounds;
             Facing = side == Side.Green ? Direction.UpRight : Direction.DownLeft;
         }
+
+        internal Unit Copy()
+        {
+            var copy = (Unit)MemberwiseClone();
+            copy.AttackedFrom = new List<Direction>(AttackedFrom);
+            return copy;
+        }
+
+        /// <summary>Goes back to an earlier copy, for undo.</summary>
+        internal void Restore(Unit old)
+        {
+            Position = old.Position; TurnStart = old.TurnStart; Facing = old.Facing; Points = old.Points;
+            FormationIndex = old.FormationIndex; Men = old.Men; Rounds = old.Rounds; Health = old.Health;
+            Organization = old.Organization; Morale = old.Morale; DugIn = old.DugIn; Routed = old.Routed;
+            AttackedFrom = new List<Direction>(old.AttackedFrom); Gone = old.Gone;
+        }
+
+        public override string ToString() =>
+            $"{Id} {Position} {Facing} f{FormationIndex} p{Points} men{Men} r{Rounds} h{Health} o{Organization} m{Morale}" +
+            (DugIn ? " dug" : "") + (Routed ? " routed" : "") + (Gone ? " gone" : "");
     }
 
-    public sealed class Tile
+    public sealed class Flag
     {
-        public string Terrain = "grass";
-        public int Height;
-        public bool Road;
-    }
-
-    public sealed class Map
-    {
-        readonly Dictionary<Hex, Tile> tiles = new Dictionary<Hex, Tile>();
-        public int Columns { get; }
-        public int Rows { get; }
-
-        public Map(int columns, int rows)
-        {
-            Columns = columns; Rows = rows;
-            for (int c = 0; c < columns; c++)
-                for (int r = 0; r < rows; r++)
-                    tiles[Hex.FromColumnRow(c, r)] = new Tile();
-        }
-
-        public bool Contains(Hex h) => tiles.ContainsKey(h);
-        public Tile this[Hex h] => tiles[h];
-        public IEnumerable<Hex> Hexes => tiles.Keys;
-
-        /// <summary>
-        /// Reads a map drawn as text. Each cell is a terrain letter (g grass, f forest, t town, k rocky knoll)
-        /// in upper case when a road runs through it, followed by its height.
-        /// </summary>
-        public static Map Parse(IReadOnlyList<string> rows)
-        {
-            if (rows == null || rows.Count == 0) throw new FormatException("The map has no rows.");
-            int columns = rows[0].Split(' ').Length;
-            var map = new Map(columns, rows.Count);
-            for (int r = 0; r < rows.Count; r++)
-            {
-                string[] cells = rows[r].Split(' ');
-                if (cells.Length != columns) throw new FormatException($"Map row {r} has {cells.Length} cells, not {columns}.");
-                for (int c = 0; c < columns; c++)
-                {
-                    string cell = cells[c];
-                    if (cell.Length < 2 || !int.TryParse(cell.Substring(1), out int height))
-                        throw new FormatException($"Map cell '{cell}' in row {r} is not a letter and a height.");
-                    Tile tile = map[Hex.FromColumnRow(c, r)];
-                    tile.Terrain = TerrainFor(char.ToLowerInvariant(cell[0]));
-                    tile.Road = char.IsUpper(cell[0]);
-                    tile.Height = height;
-                }
-            }
-            return map;
-        }
-
-        static string TerrainFor(char letter)
-        {
-            switch (letter)
-            {
-                case 'g': return "grass";
-                case 'f': return "forest";
-                case 't': return "town";
-                case 'k': return "knoll";
-                default: throw new FormatException($"Unknown terrain letter '{letter}'.");
-            }
-        }
+        public readonly string Name;
+        public readonly Hex Position;
+        public Side? Owner;
+        public int Value;
+        public Flag(string name, Hex position, Side? owner, int value) { Name = name; Position = position; Owner = owner; Value = value; }
+        public override string ToString() => $"{Name} {Position} {Owner} {Value}";
     }
 }

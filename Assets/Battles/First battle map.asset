@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a699b1f2e526f7ec522ac891fe71be9e, type: 3}
+  m_Name: First battle map
+  m_EditorClassIdentifier: ToyArmy.Game::ToyArmy.Game.MapAsset
+  Rows:
+  - g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0
+  - g0 f0 f0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 f0 g0 g0 g0 g0 g0 g1 g0 g0 g0 f0 g0
+  - g0 f0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 f0 f0 g0 g0 f0 g0 g1 k1 g1 f0 g0 g0
+  - g0 g0 g0 g0 f0 g0 g0 g1 g1 g1 g1 g0 g0 g0 f0 g0 f0 f0 g0 g0 g1 g0 g0 g0 g0
+  - g0 g0 g0 f0 f0 g0 g0 g1 k2 g2 g1 g0 g0 g0 g0 g0 f0 g0 g0 g0 g0 g0 g0 g0 g0
+  - g0 g0 g0 f0 f0 g0 g1 g0 g1 g1 g1 g0 g0 f0 g0 g0 g0 g0 G0 g0 g0 g0 g0 g0 g0
+  - g0 g0 g0 g0 g0 g0 g0 g0 g1 g0 g0 g0 g0 f0 f0 f0 g0 g0 T0 g0 g0 g0 g0 g0 g0
+  - f0 f0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 f0 g0 g0 g0 T0 g0 g0 g0 g0 g0 g0
+  - g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 k1 g0 G0 g0 g0 g0 g0 g0 G0 g0 g0 g0 g0 g0 g0
+  - g0 G0 g0 G0 g0 G0 g0 G0 g0 G0 g0 G0 T0 G0 G0 G0 G0 G0 G0 G0 G0 G0 G0 G0 G0
+  - G0 g0 G0 g0 G0 g0 G0 g0 G0 g0 G0 g0 T0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0
+  - g0 g0 g0 g0 g0 g0 G0 g0 g0 g0 g0 g0 G0 g0 k1 g0 g0 g0 g0 g0 g0 g0 g0 f0 g0
+  - g0 g0 g0 g0 g0 g0 T0 g0 g0 f0 f0 f0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 f0
+  - g0 g0 g0 g0 g0 g0 T0 g0 g0 g0 f0 f0 g0 g0 g0 g1 g1 g0 g0 g0 g0 f0 g0 g0 g0
+  - g0 g0 g0 g0 g0 g0 G0 g0 g0 g0 g0 g0 g0 g0 g1 g2 g1 g1 g1 g0 f0 f0 g0 g0 g0
+  - g0 g0 g0 g0 g0 g0 g0 f0 f0 g0 g0 g0 g0 g0 g1 g1 k2 g1 g0 g0 f0 g0 g0 g0 g0
+  - g0 g0 g0 g1 g1 g1 g0 f0 f0 g0 f0 f0 g0 g0 g1 g0 g1 g0 g0 g0 f0 g0 g0 f0 g0
+  - g0 f0 f0 g0 k1 g1 g0 g0 g0 g0 f0 f0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 f0 g0
+  - g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 f0 g0 g0
+  - g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0

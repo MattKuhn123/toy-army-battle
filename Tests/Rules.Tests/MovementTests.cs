@@ -1,23 +1,15 @@
 using System;
-using System.IO;
 using System.Linq;
 using ToyArmy.Rules;
 using Xunit;
 
 public class MovementTests
 {
-    static string Data(string name) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "data", name));
-    static readonly System.Collections.Generic.Dictionary<string, UnitType> Types = DataFiles.ReadUnits(Data("units.json"));
+    static Battle Field(params string[] rows) => new Battle(
+        Map.Parse(rows.Length > 0 ? rows : Enumerable.Repeat(string.Join(" ", Enumerable.Repeat("g0", 9)), 9).ToArray()), Assets.Numbers);
 
-    static Battle Field(params string[] rows) =>
-        new Battle(Map.Parse(rows.Length > 0 ? rows : Enumerable.Repeat(string.Join(" ", Enumerable.Repeat("g0", 9)), 9).ToArray()));
-
-    static Unit Add(Battle b, string type, Side side, int column, int row, int formation = 0)
-    {
-        var u = new Unit($"{type}{b.Units.Count}", Types[type], side, Hex.FromColumnRow(column, row)) { FormationIndex = formation };
-        b.Units.Add(u);
-        return u;
-    }
+    static Unit Add(Battle b, string type, Side side, int column, int row, int formation = 0) =>
+        b.Add($"{type}{b.Units.Count}", Assets.Units[type], side, Hex.FromColumnRow(column, row), formation);
 
     static Hex At(int c, int r) => Hex.FromColumnRow(c, r);
 
@@ -167,13 +159,5 @@ public class MovementTests
         Assert.NotEmpty(b.Reachable(gun));
         b.ChangeFormation(gun);
         Assert.Empty(b.Reachable(gun));
-    }
-
-    [Fact]
-    public void DATA_the_art_check_battle_loads()
-    {
-        Battle b = DataFiles.ReadBattle(Data("art_check.json"), Types);
-        Assert.Equal(4, b.Units.Count);
-        Assert.All(b.Units.Where(u => u.Side == Side.Green), u => Assert.NotEmpty(b.Reachable(u)));
     }
 }

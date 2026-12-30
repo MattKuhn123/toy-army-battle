@@ -53,17 +53,25 @@ namespace ToyArmy.Game
         readonly Dictionary<string, Art> art;
         readonly Dictionary<string, Dictionary<string, Sprite[]>> sheets = new Dictionary<string, Dictionary<string, Sprite[]>>();
 
-        public SpriteLibrary()
+        static SpriteLibrary shared;
+        /// <summary>One for the whole game, and for the Scene view.</summary>
+        public static SpriteLibrary Shared => shared ??= new SpriteLibrary();
+
+        /// <summary>Forgets everything, so changed art is read again.</summary>
+        public static void Forget() => shared = null;
+
+        SpriteLibrary()
         {
             art = JsonConvert.DeserializeObject<Manifest>(Load<TextAsset>("toy_army/manifest").text).Units.ToDictionary(u => u.Id);
         }
 
-        public Art this[string unit] => art[unit];
+        public Art this[string unit] => art.TryGetValue(unit, out Art found) ? found
+            : throw new Exception($"The art pack has no unit called '{unit}'.");
 
         /// <summary>The frames of one layer. Empty when the animation has no such layer.</summary>
         public Sprite[] Frames(string unit, string animation, Direction direction, string layer)
         {
-            Art u = art[unit];
+            Art u = this[unit];
             Animation a = u.Animations[animation];
             if (!u.Sheets[a.Sheet].TryGetValue(layer, out string path)) return None;
             string suffix = a.Directions == 12 ? ((int)direction * 60).ToString("000") : DirectionNames[(int)direction];
@@ -84,7 +92,9 @@ namespace ToyArmy.Game
                 // The files count from the top left; Unity counts from the bottom left.
                 var area = new Rect(r.X, texture.height - r.Y - r.H, r.W, r.H);
                 var pivot = new Vector2(f.Value.Pivot.X, 1 - f.Value.Pivot.Y);
-                sprites[f.Key] = Sprite.Create(texture, area, pivot, PixelsPerMetre, 0, SpriteMeshType.FullRect);
+                Sprite sprite = Sprite.Create(texture, area, pivot, PixelsPerMetre, 0, SpriteMeshType.FullRect);
+                sprite.hideFlags = HideFlags.DontSave; // keep it when another scene opens
+                sprites[f.Key] = sprite;
             }
             done = sheet.Animations.ToDictionary(a => a.Key, a => a.Value.Select(n => sprites[n]).ToArray());
             sheets[path] = done;

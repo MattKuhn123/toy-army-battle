@@ -16,6 +16,8 @@ namespace ToyArmy.Game
         public static Vector3 Center(Hex h, int height = 0) =>
             Ground(1.5f * Radius * h.Q, -Tall * (h.R + h.Q / 2f)) + new Vector3(0, height * LevelHeight, 0);
 
+        public static Vector3 Center(Map map, Hex h) => Center(h, map[h].Height);
+
         public static Vector3 Corner(int i, float size = 1f)
         {
             float a = Mathf.PI / 3 * i;
@@ -26,14 +28,14 @@ namespace ToyArmy.Game
         public static Hex? At(Map map, Vector2 point)
         {
             Hex? best = null;
-            float nearest = float.MaxValue;
+            float nearest = Radius * Radius;
             foreach (Hex h in map.Hexes)
             {
-                Vector2 gap = point - (Vector2)Center(h, map[h].Height);
+                Vector2 gap = point - (Vector2)Center(map, h);
                 float d = new Vector2(gap.x, gap.y / Squash).sqrMagnitude;
-                if (d < nearest) { nearest = d; best = h; }
+                if (d <= nearest) { nearest = d; best = h; }
             }
-            return nearest <= Radius * Radius ? best : null;
+            return best;
         }
     }
 }

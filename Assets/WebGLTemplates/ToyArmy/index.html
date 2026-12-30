@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="icon" href="data:,">
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #333b33; }
+      canvas { display: block; width: 100%; height: 100%; outline: none; }
+      #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                 gap: 16px; padding: 0 24px; text-align: center; color: #e8e4d0; font: 20px system-ui, sans-serif; background: #333b33; }
+      #loading[hidden] { display: none; }
+      progress { width: min(320px, 80vw); accent-color: #8fa861; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading"><div id="words">Loading {{{ PRODUCT_NAME }}}</div><progress id="bar" max="1" value="0"></progress></div>
+    <script src="Build/{{{ LOADER_FILENAME }}}"></script>
+    <script>
+      const loading = document.getElementById("loading"), words = document.getElementById("words"), bar = document.getElementById("bar");
+      function fail(message) {
+        console.error(message);
+        loading.hidden = false;
+        bar.hidden = true;
+        words.textContent = "The game could not start: " + message;
+      }
+      // The canvas fills the window, and Unity draws at whatever size the canvas has.
+      createUnityInstance(document.getElementById("unity-canvas"), {
+        dataUrl: "Build/{{{ DATA_FILENAME }}}",
+        frameworkUrl: "Build/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: "Build/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner: (message, type) => type === "error" ? fail(message) : console.warn(message)
+      }, progress => { bar.value = progress; }).then(() => { loading.hidden = true; }).catch(fail);
+    </script>
+  </body>
+</html>

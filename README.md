@@ -7,6 +7,7 @@ A turn-based hex battle game in Unity 6000.7.1f1. The rules, numbers and stages 
 Open this folder in Unity and press Play in any scene, even an empty one. Click a unit, then a pale hex to move it or a red ring to fire.
 
 ## Web version
+Play it at https://mattkuhn123.github.io/toy-army-battle/, which serves the `gh-pages` branch.
 In Unity choose Toy Army > Build web version. It needs the Web Build Support module and writes to `Builds/Web`.
 
 ## Where things are

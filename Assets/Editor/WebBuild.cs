@@ -23,8 +23,7 @@ namespace ToyArmy.EditorTools
                 throw new Exception("Web Build Support is not installed. Add it to this Unity version in Unity Hub: Installs, Manage, Add modules.");
 
             PlayerSettings.productName = "Toy Army Battle";
-            PlayerSettings.defaultWebScreenWidth = 1280;
-            PlayerSettings.defaultWebScreenHeight = 720;
+            PlayerSettings.WebGL.template = "PROJECT:ToyArmy";
             // GitHub Pages can't be told that files are compressed, so the page unpacks them itself.
             PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Gzip;
             PlayerSettings.WebGL.decompressionFallback = true;

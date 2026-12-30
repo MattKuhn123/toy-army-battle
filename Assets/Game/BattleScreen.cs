@@ -285,7 +285,7 @@ namespace ToyArmy.Game
                 t.Value.text = menShown[t.Key] + (t.Key.Routed ? " routed" : t.Key.DugIn ? " dug in" : "");
                 t.Value.EnableInClassList("spent", t.Key.Side == battle.Active && t.Key.Points == 0);
                 Vector3 middle = piece.Group.Middle;
-                Put(t.Value, middle + new Vector3(0, -2.6f, 0));
+                Put(t.Value, middle + new Vector3(0, -1.6f, 0));
             }
             for (int i = popping.Count - 1; i >= 0; i--)
             {

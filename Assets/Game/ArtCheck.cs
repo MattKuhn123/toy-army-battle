@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using ToyArmy.Rules;
 using UnityEngine;
@@ -15,6 +14,7 @@ namespace ToyArmy.Game
         Board board;
         Unit selected;
         string message = "Click a green unit.";
+        float framedAspect;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Begin()
@@ -29,11 +29,17 @@ namespace ToyArmy.Game
             return check;
         }
 
-        static string Data(string file) => File.ReadAllText(Path.Combine(Application.streamingAssetsPath, "data", file));
+        /// <summary>From Resources, because a browser can't open files on disk.</summary>
+        static string Data(string file)
+        {
+            var asset = Resources.Load<TextAsset>("data/" + file);
+            if (asset == null) throw new System.Exception($"Missing data file: Assets/Resources/data/{file}.json");
+            return asset.text;
+        }
 
         void Build(bool useSceneCamera)
         {
-            Battle = DataFiles.ReadBattle(Data("art_check.json"), DataFiles.ReadUnits(Data("units.json")));
+            Battle = DataFiles.ReadBattle(Data("art_check"), DataFiles.ReadUnits(Data("units")));
             var library = new SpriteLibrary();
             board = new GameObject("Board").AddComponent<Board>();
             board.transform.SetParent(transform);
@@ -54,6 +60,7 @@ namespace ToyArmy.Game
         {
             var points = Battle.Map.Hexes.Select(h => HexLayout.Center(h, Battle.Map[h].Height)).ToList();
             float left = points.Min(p => p.x), right = points.Max(p => p.x), low = points.Min(p => p.y), high = points.Max(p => p.y);
+            framedAspect = Camera.aspect;
             Camera.orthographic = true;
             Camera.clearFlags = CameraClearFlags.SolidColor;
             Camera.backgroundColor = new Color(0.20f, 0.23f, 0.20f);
@@ -61,6 +68,12 @@ namespace ToyArmy.Game
             Camera.transform.rotation = Quaternion.identity;
             float width = right - left + HexLayout.Radius * 2.4f, tall = high - low + HexLayout.Radius * 2f;
             Camera.orthographicSize = Mathf.Max(tall / 2, width / 2 / Mathf.Max(0.1f, Camera.aspect));
+        }
+
+        /// <summary>Keeps the whole map in view when the window changes shape.</summary>
+        void LateUpdate()
+        {
+            if (!Mathf.Approximately(Camera.aspect, framedAspect)) Frame();
         }
 
         public UnitGroup Group(Unit u) => groups[u];

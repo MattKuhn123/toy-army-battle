@@ -1,0 +1,6 @@
+<linker>
+  <!-- The data files are read by looking up fields by name, so the build must not strip fields that look unused. -->
+  <assembly fullname="ToyArmy.Rules" preserve="all"/>
+  <assembly fullname="ToyArmy.Game" preserve="all"/>
+  <assembly fullname="Newtonsoft.Json" preserve="all"/>
+</linker>

@@ -6,6 +6,9 @@ namespace ToyArmy.EditorTools
     /// <summary>Keeps the art pack's sheets pixel for pixel: Unity would otherwise shrink them to 2048 and to powers of two.</summary>
     public sealed class ArtImportSettings : AssetPostprocessor
     {
+        /// <summary>Raise this when the settings below change, so that Unity imports the art again.</summary>
+        public override uint GetVersion() => 2;
+
         void OnPreprocessTexture()
         {
             if (!assetPath.StartsWith("Assets/Resources/toy_army/")) return;
@@ -18,6 +21,14 @@ namespace ToyArmy.EditorTools
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.filterMode = FilterMode.Bilinear;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
+            // A browser holds the whole art pack in memory, so the web version uses a format a quarter of the size.
+            importer.SetPlatformTextureSettings(new TextureImporterPlatformSettings
+            {
+                name = "WebGL",
+                overridden = true,
+                maxTextureSize = 8192,
+                format = TextureImporterFormat.DXT5
+            });
         }
     }
 }

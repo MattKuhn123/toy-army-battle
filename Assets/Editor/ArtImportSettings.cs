@@ -11,7 +11,7 @@ namespace ToyArmy.EditorTools
 
         void OnPreprocessTexture()
         {
-            if (!assetPath.StartsWith("Assets/Resources/toy_army/")) return;
+            if (!assetPath.StartsWith("Assets/Resources/toy_army/") && !assetPath.StartsWith(SoldierLook.Waiting + "/")) return;
             var importer = (TextureImporter)assetImporter;
             importer.textureType = TextureImporterType.Default;
             importer.npotScale = TextureImporterNPOTScale.None;

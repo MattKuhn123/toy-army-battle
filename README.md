@@ -40,6 +40,7 @@ In Unity choose Toy Army > Build web version. It needs the Web Build Support mod
 | `Assets/UI` | The panels and buttons |
 | `Assets/Editor` | Map brush, animation buttons, art import settings, and the Toy Army menu |
 | `Assets/Resources/toy_army` | The art pack (half size), only the units in the first battle |
+| `Assets/Other soldiers` | The soldier look not in use. Change looks with **Toy Army > Soldiers** |
 | `Tests` | Tests that run without Unity |
 
 ## Tests

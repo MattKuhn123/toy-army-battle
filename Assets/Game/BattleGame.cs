@@ -168,6 +168,7 @@ namespace ToyArmy.Game
             if (!Battle.Over)
             {
                 Screen.ShowTurn(Battle.Active);
+                Refresh(); // the top bar changes sides together with the banner
                 Camera.LookAt(Middle(Battle.Active));
                 yield return Wait(0.6f);
             }

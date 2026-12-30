@@ -35,7 +35,7 @@
 
 .turn-panel { position: absolute; right: 12px; bottom: 12px; width: 170px; }
 
-.tag { position: absolute; translate: -50% 0; font-size: 12px; -unity-font-style: bold; padding: 0 5px; border-radius: 3px; }
+.tag { position: absolute; translate: -50% -100%; font-size: 12px; -unity-font-style: bold; padding: 0 5px; border-radius: 3px; }
 .tag.spent { opacity: 0.6; }
 .pop { position: absolute; translate: -50% -50%; font-size: 20px; -unity-font-style: bold; color: rgb(255, 246, 214); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(40, 20, 10); }
 

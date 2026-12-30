@@ -1,0 +1,6 @@
+{
+  "name": "ToyArmy.Game",
+  "rootNamespace": "ToyArmy.Game",
+  "references": ["ToyArmy.Rules"],
+  "autoReferenced": true
+}

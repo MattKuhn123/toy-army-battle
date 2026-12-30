@@ -1,0 +1,39 @@
+{
+  "name": "Art check",
+  "map": [
+    "g0 g0 f0 f0 g0 g0 g0 g0 k1 g0 g0 g0",
+    "g0 g0 f0 g0 g0 g0 g1 g1 k2 g1 g0 g0",
+    "g0 g0 g0 g0 g0 g0 g1 g2 g2 g1 g0 g0",
+    "G0 G0 G0 G0 T0 T0 G0 G1 G1 G0 G0 G0",
+    "g0 g0 g0 g0 t0 t0 g0 g0 g0 g0 f0 f0",
+    "g0 g0 g0 g0 g0 g0 g0 g0 g0 f0 f0 f0",
+    "f0 f0 g0 g0 g0 g0 g0 g0 g0 g0 f0 g0",
+    "f0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0 g0"
+  ],
+  "units": [
+    {
+      "type": "assault",
+      "side": "Green",
+      "column": 2,
+      "row": 4
+    },
+    {
+      "type": "siege_gun",
+      "side": "Green",
+      "column": 1,
+      "row": 5
+    },
+    {
+      "type": "assault",
+      "side": "Tan",
+      "column": 6,
+      "row": 4
+    },
+    {
+      "type": "siege_gun",
+      "side": "Tan",
+      "column": 9,
+      "row": 4
+    }
+  ]
+}

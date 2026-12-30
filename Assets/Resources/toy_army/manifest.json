@@ -1,0 +1,3504 @@
+{
+ "name": "toy_army",
+ "version": "1.2.0",
+ "image_format": "png, straight alpha",
+ "sizes": {
+  "half": {
+   "folder": "half_size",
+   "pixels_per_metre": 49.23
+  },
+  "full": {
+   "folder": "full_size",
+   "pixels_per_metre": 98.46
+  }
+ },
+ "colors": [
+  "green",
+  "tan"
+ ],
+ "draw_order": [
+  "shadow",
+  "green or tan",
+  "effect or smoke"
+ ],
+ "directions": [
+  {
+   "name": "down",
+   "degrees": 0
+  },
+  {
+   "name": "down_right",
+   "degrees": 60
+  },
+  {
+   "name": "up_right",
+   "degrees": 120
+  },
+  {
+   "name": "up",
+   "degrees": 180
+  },
+  {
+   "name": "up_left",
+   "degrees": 240
+  },
+  {
+   "name": "down_left",
+   "degrees": 300
+  }
+ ],
+ "ground": {
+  "hex": "flat-top",
+  "vertical_squash": 0.5
+ },
+ "units": [
+  {
+   "id": "assault",
+   "name": "Assault",
+   "category": "soldiers",
+   "folder": "soldiers/assault",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/assault/assault_base_shadow",
+     "green": "soldiers/assault/assault_base_green",
+     "tan": "soldiers/assault/assault_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/assault/assault_run_shadow",
+     "green": "soldiers/assault/assault_run_green",
+     "tan": "soldiers/assault/assault_run_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/assault/assault_fire_shadow",
+     "green": "soldiers/assault/assault_fire_green",
+     "tan": "soldiers/assault/assault_fire_tan",
+     "effect": "soldiers/assault/assault_fire_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/assault/assault_death_arm_shadow",
+     "green": "soldiers/assault/assault_death_arm_green",
+     "tan": "soldiers/assault/assault_death_arm_tan",
+     "effect": "soldiers/assault/assault_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/assault/assault_death_leg_shadow",
+     "green": "soldiers/assault/assault_death_leg_green",
+     "tan": "soldiers/assault/assault_death_leg_tan",
+     "effect": "soldiers/assault/assault_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/assault/assault_death_head_shadow",
+     "green": "soldiers/assault/assault_death_head_green",
+     "tan": "soldiers/assault/assault_death_head_tan",
+     "effect": "soldiers/assault/assault_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 2.06,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "sniper",
+   "name": "Sniper",
+   "category": "soldiers",
+   "folder": "soldiers/sniper",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/sniper/sniper_base_shadow",
+     "green": "soldiers/sniper/sniper_base_green",
+     "tan": "soldiers/sniper/sniper_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/sniper/sniper_run_shadow",
+     "green": "soldiers/sniper/sniper_run_green",
+     "tan": "soldiers/sniper/sniper_run_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/sniper/sniper_fire_shadow",
+     "green": "soldiers/sniper/sniper_fire_green",
+     "tan": "soldiers/sniper/sniper_fire_tan",
+     "effect": "soldiers/sniper/sniper_fire_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/sniper/sniper_death_arm_shadow",
+     "green": "soldiers/sniper/sniper_death_arm_green",
+     "tan": "soldiers/sniper/sniper_death_arm_tan",
+     "effect": "soldiers/sniper/sniper_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/sniper/sniper_death_leg_shadow",
+     "green": "soldiers/sniper/sniper_death_leg_green",
+     "tan": "soldiers/sniper/sniper_death_leg_tan",
+     "effect": "soldiers/sniper/sniper_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/sniper/sniper_death_head_shadow",
+     "green": "soldiers/sniper/sniper_death_head_green",
+     "tan": "soldiers/sniper/sniper_death_head_tan",
+     "effect": "soldiers/sniper/sniper_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 2.06,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "medic",
+   "name": "Medic",
+   "category": "soldiers",
+   "folder": "soldiers/medic",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/medic/medic_base_shadow",
+     "green": "soldiers/medic/medic_base_green",
+     "tan": "soldiers/medic/medic_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/medic/medic_run_shadow",
+     "green": "soldiers/medic/medic_run_green",
+     "tan": "soldiers/medic/medic_run_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/medic/medic_fire_shadow",
+     "green": "soldiers/medic/medic_fire_green",
+     "tan": "soldiers/medic/medic_fire_tan",
+     "effect": "soldiers/medic/medic_fire_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/medic/medic_death_arm_shadow",
+     "green": "soldiers/medic/medic_death_arm_green",
+     "tan": "soldiers/medic/medic_death_arm_tan",
+     "effect": "soldiers/medic/medic_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/medic/medic_death_leg_shadow",
+     "green": "soldiers/medic/medic_death_leg_green",
+     "tan": "soldiers/medic/medic_death_leg_tan",
+     "effect": "soldiers/medic/medic_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/medic/medic_death_head_shadow",
+     "green": "soldiers/medic/medic_death_head_green",
+     "tan": "soldiers/medic/medic_death_head_tan",
+     "effect": "soldiers/medic/medic_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 2.0,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "engineer",
+   "name": "Engineer",
+   "category": "soldiers",
+   "folder": "soldiers/engineer",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/engineer/engineer_base_shadow",
+     "green": "soldiers/engineer/engineer_base_green",
+     "tan": "soldiers/engineer/engineer_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/engineer/engineer_run_shadow",
+     "green": "soldiers/engineer/engineer_run_green",
+     "tan": "soldiers/engineer/engineer_run_tan"
+    },
+    "work": {
+     "shadow": "soldiers/engineer/engineer_work_shadow",
+     "green": "soldiers/engineer/engineer_work_green",
+     "tan": "soldiers/engineer/engineer_work_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/engineer/engineer_fire_shadow",
+     "green": "soldiers/engineer/engineer_fire_green",
+     "tan": "soldiers/engineer/engineer_fire_tan",
+     "effect": "soldiers/engineer/engineer_fire_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/engineer/engineer_death_arm_shadow",
+     "green": "soldiers/engineer/engineer_death_arm_green",
+     "tan": "soldiers/engineer/engineer_death_arm_tan",
+     "effect": "soldiers/engineer/engineer_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/engineer/engineer_death_leg_shadow",
+     "green": "soldiers/engineer/engineer_death_leg_green",
+     "tan": "soldiers/engineer/engineer_death_leg_tan",
+     "effect": "soldiers/engineer/engineer_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/engineer/engineer_death_head_shadow",
+     "green": "soldiers/engineer/engineer_death_head_green",
+     "tan": "soldiers/engineer/engineer_death_head_tan",
+     "effect": "soldiers/engineer/engineer_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 1.92,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "work": {
+     "sheet": "work",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "gunner",
+   "name": "Gunner",
+   "category": "soldiers",
+   "folder": "soldiers/gunner",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/gunner/gunner_base_shadow",
+     "green": "soldiers/gunner/gunner_base_green",
+     "tan": "soldiers/gunner/gunner_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/gunner/gunner_run_shadow",
+     "green": "soldiers/gunner/gunner_run_green",
+     "tan": "soldiers/gunner/gunner_run_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/gunner/gunner_fire_shadow",
+     "green": "soldiers/gunner/gunner_fire_green",
+     "tan": "soldiers/gunner/gunner_fire_tan",
+     "effect": "soldiers/gunner/gunner_fire_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/gunner/gunner_death_arm_shadow",
+     "green": "soldiers/gunner/gunner_death_arm_green",
+     "tan": "soldiers/gunner/gunner_death_arm_tan",
+     "effect": "soldiers/gunner/gunner_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/gunner/gunner_death_leg_shadow",
+     "green": "soldiers/gunner/gunner_death_leg_green",
+     "tan": "soldiers/gunner/gunner_death_leg_tan",
+     "effect": "soldiers/gunner/gunner_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/gunner/gunner_death_head_shadow",
+     "green": "soldiers/gunner/gunner_death_head_green",
+     "tan": "soldiers/gunner/gunner_death_head_tan",
+     "effect": "soldiers/gunner/gunner_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 1.73,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 6
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 6
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 6
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "specops",
+   "name": "Special Operative",
+   "category": "soldiers",
+   "folder": "soldiers/specops",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/specops/specops_base_shadow",
+     "green": "soldiers/specops/specops_base_green",
+     "tan": "soldiers/specops/specops_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/specops/specops_run_shadow",
+     "green": "soldiers/specops/specops_run_green",
+     "tan": "soldiers/specops/specops_run_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/specops/specops_fire_shadow",
+     "green": "soldiers/specops/specops_fire_green",
+     "tan": "soldiers/specops/specops_fire_tan",
+     "effect": "soldiers/specops/specops_fire_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/specops/specops_death_arm_shadow",
+     "green": "soldiers/specops/specops_death_arm_green",
+     "tan": "soldiers/specops/specops_death_arm_tan",
+     "effect": "soldiers/specops/specops_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/specops/specops_death_leg_shadow",
+     "green": "soldiers/specops/specops_death_leg_green",
+     "tan": "soldiers/specops/specops_death_leg_tan",
+     "effect": "soldiers/specops/specops_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/specops/specops_death_head_shadow",
+     "green": "soldiers/specops/specops_death_head_green",
+     "tan": "soldiers/specops/specops_death_head_tan",
+     "effect": "soldiers/specops/specops_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 2.18,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 2
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "antitank",
+   "name": "Anti-Tank",
+   "category": "soldiers",
+   "folder": "soldiers/antitank",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/antitank/antitank_base_shadow",
+     "green": "soldiers/antitank/antitank_base_green",
+     "tan": "soldiers/antitank/antitank_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/antitank/antitank_run_shadow",
+     "green": "soldiers/antitank/antitank_run_green",
+     "tan": "soldiers/antitank/antitank_run_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/antitank/antitank_fire_shadow",
+     "green": "soldiers/antitank/antitank_fire_green",
+     "tan": "soldiers/antitank/antitank_fire_tan",
+     "effect": "soldiers/antitank/antitank_fire_effect"
+    },
+    "rocket": {
+     "shadow": "soldiers/antitank/antitank_rocket_shadow",
+     "green": "soldiers/antitank/antitank_rocket_green",
+     "tan": "soldiers/antitank/antitank_rocket_tan",
+     "effect": "soldiers/antitank/antitank_rocket_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/antitank/antitank_death_arm_shadow",
+     "green": "soldiers/antitank/antitank_death_arm_green",
+     "tan": "soldiers/antitank/antitank_death_arm_tan",
+     "effect": "soldiers/antitank/antitank_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/antitank/antitank_death_leg_shadow",
+     "green": "soldiers/antitank/antitank_death_leg_green",
+     "tan": "soldiers/antitank/antitank_death_leg_tan",
+     "effect": "soldiers/antitank/antitank_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/antitank/antitank_death_head_shadow",
+     "green": "soldiers/antitank/antitank_death_head_green",
+     "tan": "soldiers/antitank/antitank_death_head_tan",
+     "effect": "soldiers/antitank/antitank_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 1.81,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": false,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 4
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": false,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 4
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": false,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 4
+     }
+    },
+    "rocket": {
+     "sheet": "rocket",
+     "directions": 6,
+     "fps": 12,
+     "frames": 2,
+     "loop": true,
+     "draw": "projectile",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1,
+      "effect": 2
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "flamethrower",
+   "name": "Flamethrower",
+   "category": "soldiers",
+   "folder": "soldiers/flamethrower",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/flamethrower/flamethrower_base_shadow",
+     "green": "soldiers/flamethrower/flamethrower_base_green",
+     "tan": "soldiers/flamethrower/flamethrower_base_tan"
+    },
+    "run": {
+     "shadow": "soldiers/flamethrower/flamethrower_run_shadow",
+     "green": "soldiers/flamethrower/flamethrower_run_green",
+     "tan": "soldiers/flamethrower/flamethrower_run_tan"
+    },
+    "fire": {
+     "shadow": "soldiers/flamethrower/flamethrower_fire_shadow",
+     "green": "soldiers/flamethrower/flamethrower_fire_green",
+     "tan": "soldiers/flamethrower/flamethrower_fire_tan",
+     "effect": "soldiers/flamethrower/flamethrower_fire_effect"
+    },
+    "death_arm": {
+     "shadow": "soldiers/flamethrower/flamethrower_death_arm_shadow",
+     "green": "soldiers/flamethrower/flamethrower_death_arm_green",
+     "tan": "soldiers/flamethrower/flamethrower_death_arm_tan",
+     "effect": "soldiers/flamethrower/flamethrower_death_arm_effect"
+    },
+    "death_leg": {
+     "shadow": "soldiers/flamethrower/flamethrower_death_leg_shadow",
+     "green": "soldiers/flamethrower/flamethrower_death_leg_green",
+     "tan": "soldiers/flamethrower/flamethrower_death_leg_tan",
+     "effect": "soldiers/flamethrower/flamethrower_death_leg_effect"
+    },
+    "death_head": {
+     "shadow": "soldiers/flamethrower/flamethrower_death_head_shadow",
+     "green": "soldiers/flamethrower/flamethrower_death_head_green",
+     "tan": "soldiers/flamethrower/flamethrower_death_head_tan",
+     "effect": "soldiers/flamethrower/flamethrower_death_head_effect"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "stand_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "crouch_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "prone_aim": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "run": {
+     "sheet": "run",
+     "directions": 6,
+     "fps": 12,
+     "ground_metres_per_loop": 1.73,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "fire_stand": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "stand_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 6
+     }
+    },
+    "fire_crouch": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "crouch_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 6
+     }
+    },
+    "fire_prone": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 6,
+     "loop": true,
+     "draw": "unit",
+     "then": "prone_aim",
+     "layers": {
+      "shadow": 6,
+      "green": 6,
+      "tan": 6,
+      "effect": 6
+     }
+    },
+    "death_stand_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_crouch_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_prone_arm": {
+     "sheet": "death_arm",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_leg": {
+     "sheet": "death_leg",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    },
+    "death_stand_head": {
+     "sheet": "death_head",
+     "directions": 6,
+     "fps": 12,
+     "frames": 14,
+     "loop": false,
+     "draw": "unit",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 14,
+      "green": 14,
+      "tan": 14,
+      "effect": 2
+     }
+    }
+   }
+  },
+  {
+   "id": "commander",
+   "name": "Commander",
+   "category": "soldiers",
+   "folder": "soldiers/commander",
+   "sheets": {
+    "base": {
+     "shadow": "soldiers/commander/commander_base_shadow",
+     "green": "soldiers/commander/commander_base_green",
+     "tan": "soldiers/commander/commander_base_tan"
+    },
+    "map": {
+     "shadow": "soldiers/commander/commander_map_shadow",
+     "green": "soldiers/commander/commander_map_green",
+     "tan": "soldiers/commander/commander_map_tan"
+    },
+    "table": {
+     "shadow": "soldiers/commander/commander_table_shadow",
+     "green": "soldiers/commander/commander_table_green",
+     "tan": "soldiers/commander/commander_table_tan"
+    }
+   },
+   "animations": {
+    "march": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 10,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "stand_ease": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "map": {
+     "sheet": "map",
+     "directions": 6,
+     "fps": 6,
+     "frames": 8,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 8,
+      "green": 8,
+      "tan": 8
+     }
+    },
+    "table": {
+     "sheet": "table",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "prop",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    }
+   }
+  },
+  {
+   "id": "motorcycle",
+   "name": "Scout Motorcycle",
+   "category": "vehicles",
+   "folder": "vehicles/motorcycle",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/motorcycle/motorcycle_base_shadow",
+     "green": "vehicles/motorcycle/motorcycle_base_green",
+     "tan": "vehicles/motorcycle/motorcycle_base_tan"
+    },
+    "fire": {
+     "effect": "vehicles/motorcycle/motorcycle_fire_effect"
+    },
+    "destroy": {
+     "shadow": "vehicles/motorcycle/motorcycle_destroy_shadow",
+     "green": "vehicles/motorcycle/motorcycle_destroy_green",
+     "tan": "vehicles/motorcycle/motorcycle_destroy_tan",
+     "effect": "vehicles/motorcycle/motorcycle_destroy_effect",
+     "smoke": "vehicles/motorcycle/motorcycle_destroy_smoke"
+    }
+   },
+   "animations": {
+    "drive": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "effect": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "armored_car",
+   "name": "Armored Car",
+   "category": "vehicles",
+   "folder": "vehicles/armored_car",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/armored_car/armored_car_base_shadow",
+     "green": "vehicles/armored_car/armored_car_base_green",
+     "tan": "vehicles/armored_car/armored_car_base_tan"
+    },
+    "turret": {
+     "shadow": "vehicles/armored_car/armored_car_turret_shadow",
+     "green": "vehicles/armored_car/armored_car_turret_green",
+     "tan": "vehicles/armored_car/armored_car_turret_tan"
+    },
+    "fire": {
+     "shadow": "vehicles/armored_car/armored_car_fire_shadow",
+     "green": "vehicles/armored_car/armored_car_fire_green",
+     "tan": "vehicles/armored_car/armored_car_fire_tan",
+     "effect": "vehicles/armored_car/armored_car_fire_effect"
+    },
+    "destroy": {
+     "shadow": "vehicles/armored_car/armored_car_destroy_shadow",
+     "green": "vehicles/armored_car/armored_car_destroy_green",
+     "tan": "vehicles/armored_car/armored_car_destroy_tan",
+     "effect": "vehicles/armored_car/armored_car_destroy_effect",
+     "smoke": "vehicles/armored_car/armored_car_destroy_smoke"
+    }
+   },
+   "animations": {
+    "drive": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
+     },
+     "add": "turret"
+    },
+    "turret": {
+     "sheet": "turret",
+     "directions": 12,
+     "frames": 1,
+     "loop": false,
+     "draw": "over_base",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 12,
+     "fps": 12,
+     "frames": 7,
+     "loop": false,
+     "draw": "over_base",
+     "then": "turret",
+     "layers": {
+      "shadow": 7,
+      "green": 7,
+      "tan": 7,
+      "effect": 7
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "half_track",
+   "name": "Half-Track",
+   "category": "vehicles",
+   "folder": "vehicles/half_track",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/half_track/half_track_base_shadow",
+     "green": "vehicles/half_track/half_track_base_green",
+     "tan": "vehicles/half_track/half_track_base_tan"
+    },
+    "fire": {
+     "effect": "vehicles/half_track/half_track_fire_effect"
+    },
+    "destroy": {
+     "shadow": "vehicles/half_track/half_track_destroy_shadow",
+     "green": "vehicles/half_track/half_track_destroy_green",
+     "tan": "vehicles/half_track/half_track_destroy_tan",
+     "effect": "vehicles/half_track/half_track_destroy_effect",
+     "smoke": "vehicles/half_track/half_track_destroy_smoke"
+    }
+   },
+   "animations": {
+    "drive": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "effect": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "ambulance",
+   "name": "Ambulance",
+   "category": "vehicles",
+   "folder": "vehicles/ambulance",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/ambulance/ambulance_base_shadow",
+     "green": "vehicles/ambulance/ambulance_base_green",
+     "tan": "vehicles/ambulance/ambulance_base_tan"
+    },
+    "destroy": {
+     "shadow": "vehicles/ambulance/ambulance_destroy_shadow",
+     "green": "vehicles/ambulance/ambulance_destroy_green",
+     "tan": "vehicles/ambulance/ambulance_destroy_tan",
+     "effect": "vehicles/ambulance/ambulance_destroy_effect",
+     "smoke": "vehicles/ambulance/ambulance_destroy_smoke"
+    }
+   },
+   "animations": {
+    "drive": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "tank",
+   "name": "Battle Tank",
+   "category": "vehicles",
+   "folder": "vehicles/tank",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/tank/tank_base_shadow",
+     "green": "vehicles/tank/tank_base_green",
+     "tan": "vehicles/tank/tank_base_tan"
+    },
+    "turret": {
+     "shadow": "vehicles/tank/tank_turret_shadow",
+     "green": "vehicles/tank/tank_turret_green",
+     "tan": "vehicles/tank/tank_turret_tan"
+    },
+    "fire": {
+     "shadow": "vehicles/tank/tank_fire_shadow",
+     "green": "vehicles/tank/tank_fire_green",
+     "tan": "vehicles/tank/tank_fire_tan",
+     "effect": "vehicles/tank/tank_fire_effect"
+    },
+    "destroy": {
+     "shadow": "vehicles/tank/tank_destroy_shadow",
+     "green": "vehicles/tank/tank_destroy_green",
+     "tan": "vehicles/tank/tank_destroy_tan",
+     "effect": "vehicles/tank/tank_destroy_effect",
+     "smoke": "vehicles/tank/tank_destroy_smoke"
+    }
+   },
+   "animations": {
+    "drive": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
+     },
+     "add": "turret"
+    },
+    "turret": {
+     "sheet": "turret",
+     "directions": 12,
+     "frames": 1,
+     "loop": false,
+     "draw": "over_base",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 12,
+     "fps": 12,
+     "frames": 7,
+     "loop": false,
+     "draw": "over_base",
+     "then": "turret",
+     "layers": {
+      "shadow": 7,
+      "green": 7,
+      "tan": 7,
+      "effect": 7
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "siege_gun",
+   "name": "Siege Gun",
+   "category": "vehicles",
+   "folder": "vehicles/siege_gun",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/siege_gun/siege_gun_base_shadow",
+     "green": "vehicles/siege_gun/siege_gun_base_green",
+     "tan": "vehicles/siege_gun/siege_gun_base_tan"
+    },
+    "turret": {
+     "shadow": "vehicles/siege_gun/siege_gun_turret_shadow",
+     "green": "vehicles/siege_gun/siege_gun_turret_green",
+     "tan": "vehicles/siege_gun/siege_gun_turret_tan"
+    },
+    "fire": {
+     "shadow": "vehicles/siege_gun/siege_gun_fire_shadow",
+     "green": "vehicles/siege_gun/siege_gun_fire_green",
+     "tan": "vehicles/siege_gun/siege_gun_fire_tan",
+     "effect": "vehicles/siege_gun/siege_gun_fire_effect"
+    },
+    "destroy": {
+     "shadow": "vehicles/siege_gun/siege_gun_destroy_shadow",
+     "green": "vehicles/siege_gun/siege_gun_destroy_green",
+     "tan": "vehicles/siege_gun/siege_gun_destroy_tan",
+     "effect": "vehicles/siege_gun/siege_gun_destroy_effect",
+     "smoke": "vehicles/siege_gun/siege_gun_destroy_smoke"
+    }
+   },
+   "animations": {
+    "drive": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
+     },
+     "add": "turret"
+    },
+    "turret": {
+     "sheet": "turret",
+     "directions": 12,
+     "frames": 1,
+     "loop": false,
+     "draw": "over_base",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 12,
+     "fps": 12,
+     "frames": 7,
+     "loop": false,
+     "draw": "over_base",
+     "then": "turret",
+     "layers": {
+      "shadow": 7,
+      "green": 7,
+      "tan": 7,
+      "effect": 7
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "dozer",
+   "name": "Engineer Dozer",
+   "category": "vehicles",
+   "folder": "vehicles/dozer",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/dozer/dozer_base_shadow",
+     "green": "vehicles/dozer/dozer_base_green",
+     "tan": "vehicles/dozer/dozer_base_tan"
+    },
+    "destroy": {
+     "shadow": "vehicles/dozer/dozer_destroy_shadow",
+     "green": "vehicles/dozer/dozer_destroy_green",
+     "tan": "vehicles/dozer/dozer_destroy_tan",
+     "effect": "vehicles/dozer/dozer_destroy_effect",
+     "smoke": "vehicles/dozer/dozer_destroy_smoke"
+    }
+   },
+   "animations": {
+    "drive": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "transport_helicopter",
+   "name": "Transport Helicopter",
+   "category": "vehicles",
+   "folder": "vehicles/transport_helicopter",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/transport_helicopter/transport_helicopter_base_shadow",
+     "green": "vehicles/transport_helicopter/transport_helicopter_base_green",
+     "tan": "vehicles/transport_helicopter/transport_helicopter_base_tan"
+    },
+    "fire": {
+     "effect": "vehicles/transport_helicopter/transport_helicopter_fire_effect"
+    },
+    "destroy": {
+     "shadow": "vehicles/transport_helicopter/transport_helicopter_destroy_shadow",
+     "green": "vehicles/transport_helicopter/transport_helicopter_destroy_green",
+     "tan": "vehicles/transport_helicopter/transport_helicopter_destroy_tan",
+     "effect": "vehicles/transport_helicopter/transport_helicopter_destroy_effect",
+     "smoke": "vehicles/transport_helicopter/transport_helicopter_destroy_smoke"
+    }
+   },
+   "animations": {
+    "parked": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "spin": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 16,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 4,
+      "green": 4,
+      "tan": 4
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "effect": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   },
+   "flying_pixels_per_metre": {
+    "half": {
+     "sprite": {
+      "x": 0,
+      "y": -42.6
+     },
+     "shadow": {
+      "x": 12.3,
+      "y": -26.1
+     }
+    },
+    "full": {
+     "sprite": {
+      "x": 0,
+      "y": -85.3
+     },
+     "shadow": {
+      "x": 24.6,
+      "y": -52.2
+     }
+    }
+   }
+  },
+  {
+   "id": "attack_helicopter",
+   "name": "Attack Helicopter",
+   "category": "vehicles",
+   "folder": "vehicles/attack_helicopter",
+   "sheets": {
+    "base": {
+     "shadow": "vehicles/attack_helicopter/attack_helicopter_base_shadow",
+     "green": "vehicles/attack_helicopter/attack_helicopter_base_green",
+     "tan": "vehicles/attack_helicopter/attack_helicopter_base_tan"
+    },
+    "fire": {
+     "effect": "vehicles/attack_helicopter/attack_helicopter_fire_effect"
+    },
+    "destroy": {
+     "shadow": "vehicles/attack_helicopter/attack_helicopter_destroy_shadow",
+     "green": "vehicles/attack_helicopter/attack_helicopter_destroy_green",
+     "tan": "vehicles/attack_helicopter/attack_helicopter_destroy_tan",
+     "effect": "vehicles/attack_helicopter/attack_helicopter_destroy_effect",
+     "smoke": "vehicles/attack_helicopter/attack_helicopter_destroy_smoke"
+    }
+   },
+   "animations": {
+    "parked": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "spin": {
+     "sheet": "base",
+     "directions": 6,
+     "fps": 16,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 4,
+      "green": 4,
+      "tan": 4
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "effect": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   },
+   "flying_pixels_per_metre": {
+    "half": {
+     "sprite": {
+      "x": 0,
+      "y": -42.6
+     },
+     "shadow": {
+      "x": 12.3,
+      "y": -26.1
+     }
+    },
+    "full": {
+     "sprite": {
+      "x": 0,
+      "y": -85.3
+     },
+     "shadow": {
+      "x": 24.6,
+      "y": -52.2
+     }
+    }
+   }
+  },
+  {
+   "id": "flak_heavy",
+   "name": "Heavy Flak Gun",
+   "category": "emplacements",
+   "folder": "emplacements/flak_heavy",
+   "sheets": {
+    "base": {
+     "shadow": "emplacements/flak_heavy/flak_heavy_base_shadow",
+     "green": "emplacements/flak_heavy/flak_heavy_base_green",
+     "tan": "emplacements/flak_heavy/flak_heavy_base_tan"
+    },
+    "turret": {
+     "shadow": "emplacements/flak_heavy/flak_heavy_turret_shadow",
+     "green": "emplacements/flak_heavy/flak_heavy_turret_green",
+     "tan": "emplacements/flak_heavy/flak_heavy_turret_tan"
+    },
+    "fire": {
+     "shadow": "emplacements/flak_heavy/flak_heavy_fire_shadow",
+     "green": "emplacements/flak_heavy/flak_heavy_fire_green",
+     "tan": "emplacements/flak_heavy/flak_heavy_fire_tan",
+     "effect": "emplacements/flak_heavy/flak_heavy_fire_effect"
+    },
+    "destroy": {
+     "shadow": "emplacements/flak_heavy/flak_heavy_destroy_shadow",
+     "green": "emplacements/flak_heavy/flak_heavy_destroy_green",
+     "tan": "emplacements/flak_heavy/flak_heavy_destroy_tan",
+     "effect": "emplacements/flak_heavy/flak_heavy_destroy_effect",
+     "smoke": "emplacements/flak_heavy/flak_heavy_destroy_smoke"
+    }
+   },
+   "animations": {
+    "idle": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     },
+     "add": "turret"
+    },
+    "turret": {
+     "sheet": "turret",
+     "directions": 12,
+     "frames": 1,
+     "loop": false,
+     "draw": "over_base",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 12,
+     "fps": 12,
+     "frames": 7,
+     "loop": false,
+     "draw": "over_base",
+     "then": "turret",
+     "layers": {
+      "shadow": 7,
+      "green": 7,
+      "tan": 7,
+      "effect": 7
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "flak_light",
+   "name": "Light Flak Gun",
+   "category": "emplacements",
+   "folder": "emplacements/flak_light",
+   "sheets": {
+    "base": {
+     "shadow": "emplacements/flak_light/flak_light_base_shadow",
+     "green": "emplacements/flak_light/flak_light_base_green",
+     "tan": "emplacements/flak_light/flak_light_base_tan"
+    },
+    "turret": {
+     "shadow": "emplacements/flak_light/flak_light_turret_shadow",
+     "green": "emplacements/flak_light/flak_light_turret_green",
+     "tan": "emplacements/flak_light/flak_light_turret_tan"
+    },
+    "fire": {
+     "effect": "emplacements/flak_light/flak_light_fire_effect"
+    },
+    "destroy": {
+     "shadow": "emplacements/flak_light/flak_light_destroy_shadow",
+     "green": "emplacements/flak_light/flak_light_destroy_green",
+     "tan": "emplacements/flak_light/flak_light_destroy_tan",
+     "effect": "emplacements/flak_light/flak_light_destroy_effect",
+     "smoke": "emplacements/flak_light/flak_light_destroy_smoke"
+    }
+   },
+   "animations": {
+    "idle": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     },
+     "add": "turret"
+    },
+    "turret": {
+     "sheet": "turret",
+     "directions": 12,
+     "frames": 1,
+     "loop": false,
+     "draw": "over_base",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 12,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "effect": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "pillbox",
+   "name": "Pillbox",
+   "category": "emplacements",
+   "folder": "emplacements/pillbox",
+   "sheets": {
+    "base": {
+     "shadow": "emplacements/pillbox/pillbox_base_shadow",
+     "green": "emplacements/pillbox/pillbox_base_green",
+     "tan": "emplacements/pillbox/pillbox_base_tan"
+    },
+    "fire": {
+     "effect": "emplacements/pillbox/pillbox_fire_effect"
+    },
+    "destroy": {
+     "shadow": "emplacements/pillbox/pillbox_destroy_shadow",
+     "green": "emplacements/pillbox/pillbox_destroy_green",
+     "tan": "emplacements/pillbox/pillbox_destroy_tan",
+     "effect": "emplacements/pillbox/pillbox_destroy_effect",
+     "smoke": "emplacements/pillbox/pillbox_destroy_smoke"
+    }
+   },
+   "animations": {
+    "idle": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "effect": 4
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "gun_bunker",
+   "name": "Gun Bunker",
+   "category": "emplacements",
+   "folder": "emplacements/gun_bunker",
+   "sheets": {
+    "base": {
+     "shadow": "emplacements/gun_bunker/gun_bunker_base_shadow",
+     "green": "emplacements/gun_bunker/gun_bunker_base_green",
+     "tan": "emplacements/gun_bunker/gun_bunker_base_tan"
+    },
+    "fire": {
+     "shadow": "emplacements/gun_bunker/gun_bunker_fire_shadow",
+     "green": "emplacements/gun_bunker/gun_bunker_fire_green",
+     "tan": "emplacements/gun_bunker/gun_bunker_fire_tan",
+     "effect": "emplacements/gun_bunker/gun_bunker_fire_effect"
+    },
+    "destroy": {
+     "shadow": "emplacements/gun_bunker/gun_bunker_destroy_shadow",
+     "green": "emplacements/gun_bunker/gun_bunker_destroy_green",
+     "tan": "emplacements/gun_bunker/gun_bunker_destroy_tan",
+     "effect": "emplacements/gun_bunker/gun_bunker_destroy_effect",
+     "smoke": "emplacements/gun_bunker/gun_bunker_destroy_smoke"
+    }
+   },
+   "animations": {
+    "idle": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 7,
+     "loop": false,
+     "draw": "unit",
+     "then": "idle",
+     "layers": {
+      "shadow": 7,
+      "green": 7,
+      "tan": 7,
+      "effect": 7
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  },
+  {
+   "id": "artillery",
+   "name": "Artillery Cannon",
+   "category": "emplacements",
+   "folder": "emplacements/artillery",
+   "sheets": {
+    "base": {
+     "shadow": "emplacements/artillery/artillery_base_shadow",
+     "green": "emplacements/artillery/artillery_base_green",
+     "tan": "emplacements/artillery/artillery_base_tan"
+    },
+    "fire": {
+     "shadow": "emplacements/artillery/artillery_fire_shadow",
+     "green": "emplacements/artillery/artillery_fire_green",
+     "tan": "emplacements/artillery/artillery_fire_tan",
+     "effect": "emplacements/artillery/artillery_fire_effect"
+    },
+    "destroy": {
+     "shadow": "emplacements/artillery/artillery_destroy_shadow",
+     "green": "emplacements/artillery/artillery_destroy_green",
+     "tan": "emplacements/artillery/artillery_destroy_tan",
+     "effect": "emplacements/artillery/artillery_destroy_effect",
+     "smoke": "emplacements/artillery/artillery_destroy_smoke"
+    }
+   },
+   "animations": {
+    "idle": {
+     "sheet": "base",
+     "directions": 6,
+     "frames": 1,
+     "loop": false,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 1,
+      "tan": 1
+     }
+    },
+    "fire": {
+     "sheet": "fire",
+     "directions": 6,
+     "fps": 12,
+     "frames": 7,
+     "loop": false,
+     "draw": "unit",
+     "then": "idle",
+     "layers": {
+      "shadow": 7,
+      "green": 7,
+      "tan": 7,
+      "effect": 7
+     }
+    },
+    "destroy": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 18,
+     "loop": false,
+     "draw": "unit",
+     "then": "smoke",
+     "hold_last_frame": true,
+     "layers": {
+      "shadow": 18,
+      "green": 18,
+      "tan": 18,
+      "effect": 18
+     }
+    },
+    "smoke": {
+     "sheet": "destroy",
+     "directions": 6,
+     "fps": 12,
+     "frames": 8,
+     "loop": true,
+     "draw": "over_unit",
+     "layers": {
+      "smoke": 8
+     }
+    }
+   }
+  }
+ ]
+}

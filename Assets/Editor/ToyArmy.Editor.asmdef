@@ -1,0 +1,7 @@
+{
+  "name": "ToyArmy.Editor",
+  "rootNamespace": "ToyArmy.EditorTools",
+  "references": ["ToyArmy.Rules", "ToyArmy.Game"],
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}

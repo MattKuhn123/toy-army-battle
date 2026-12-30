@@ -1,0 +1,16 @@
+Library/
+Temp/
+Obj/
+obj/
+bin/
+Logs/
+UserSettings/
+Build/
+Builds/
+Screenshots/
+*.csproj.user
+*.sln
+/*.csproj
+.vs/
+.idea/
+.vscode/

@@ -1,0 +1,8 @@
+{
+  "name": "ToyArmy.Rules",
+  "rootNamespace": "ToyArmy.Rules",
+  "references": [],
+  "autoReferenced": true,
+  "overrideReferences": false,
+  "noEngineReferences": true
+}

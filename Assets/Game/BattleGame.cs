@@ -159,8 +159,8 @@ namespace ToyArmy.Game
 
         IEnumerator EndTurn()
         {
-            Begin();
             Select(null);
+            Begin();
             Board.Mark(null, Enumerable.Empty<Hex>(), Enumerable.Empty<Hex>());
             List<BattleEvent> events = Battle.EndTurn();
             // Flags change hands before the next side's turn starts.

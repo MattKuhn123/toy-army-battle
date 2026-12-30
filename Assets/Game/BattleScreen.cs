@@ -64,6 +64,8 @@ namespace ToyArmy.Game
             map.RegisterCallback<WheelEvent>(e => Zoomed?.Invoke(e.delta.y > 0 ? 1.12f : 1 / 1.12f, ToScreen(e.mousePosition)));
             map.focusable = true;
             map.RegisterCallback<KeyDownEvent>(Key);
+            // Clicking a button or panel takes the keys away from the map, so take them back.
+            map.RegisterCallback<BlurEvent>(_ => map.schedule.Execute(() => map.Focus()));
             map.Focus();
             Show("problems", false);
             Show("ending", false);

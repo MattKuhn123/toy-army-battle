@@ -217,7 +217,7 @@ namespace ToyArmy.Game
             if (u.Rounds == 0) return "Out of rounds: rest to get more.";
             if (u.Type.IsCommander) return $"Helps units within {n.CommanderFar} hexes. Can't attack.";
             if (u.Morale < n.MoraleToAttack) return $"Morale is too low to attack: it needs {n.MoraleToAttack}.";
-            if (u.Type.Guns > 0 && u.Formation.Attack == 0) return "Deploy the guns to fire.";
+            if (u.Type.Guns > 0 && !u.Formation.CanAttack) return "Deploy the guns to fire.";
             if (u.Points == 0) return "Done for this turn.";
             return "Click a pale hex to move, or a red ring to attack.";
         }

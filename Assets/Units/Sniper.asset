@@ -37,16 +37,41 @@ MonoBehaviour:
         Forest: 0
         Town: 0
         Knoll: 0
-      Attack: 8
+      Attack:
+        Grass: 8
+        Forest: 8
+        Town: 8
+        Knoll: 8
       ChangesToAttack: 0
       CanCharge: 0
       CombatReady: 1
       CanBeSurprised: 0
       FirePercent: 100
-      OrganizationLostDefending: 4
-      HealthLostDefending: 7
-      HealthFromRest: 7
-      OrganizationFromRest: 7
+      OrganizationLostAttacking:
+        Grass: 1
+        Forest: 1
+        Town: 1
+        Knoll: 1
+      HealthLostAttacking:
+        Grass: 1
+        Forest: 2
+        Town: 1
+        Knoll: 1
+      OrganizationLostDefending:
+        Grass: 8
+        Forest: 8
+        Town: 9
+        Knoll: 7
+      HealthLostDefending:
+        Grass: 14
+        Forest: 12
+        Town: 16
+        Knoll: 11
+      Rest:
+        Grass: 12
+        Forest: 12
+        Town: 14
+        Knoll: 11
       Art: sniper
       Figures: 1
       MoveAnimation: run

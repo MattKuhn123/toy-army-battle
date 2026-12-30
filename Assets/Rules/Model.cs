@@ -41,8 +41,8 @@ namespace ToyArmy.Rules
         public int Road;
         /// <summary>Points to change out of this formation, by the terrain the unit stands on.</summary>
         public TerrainCosts Change = new TerrainCosts();
-        /// <summary>Points to attack a unit on grass. 0 means it can't attack in this formation.</summary>
-        public int Attack;
+        /// <summary>Points to attack, by the terrain the target stands on. 0 means it can't attack in this formation.</summary>
+        public TerrainCosts Attack = new TerrainCosts();
         /// <summary>Changes to the next formation, and pays for it, when ordered to attack.</summary>
         public bool ChangesToAttack;
         public bool CanCharge;
@@ -52,10 +52,13 @@ namespace ToyArmy.Rules
         public bool CanBeSurprised;
         /// <summary>Firepower in this formation, in percent. 0 means it can't fire.</summary>
         public int FirePercent = 100;
-        public int OrganizationLostDefending;
-        public int HealthLostDefending;
-        public int HealthFromRest;
-        public int OrganizationFromRest;
+        /// <summary>Wear from a fight, by the terrain it is fought on, which is the defender's.</summary>
+        public TerrainCosts OrganizationLostAttacking = new TerrainCosts();
+        public TerrainCosts HealthLostAttacking = new TerrainCosts();
+        public TerrainCosts OrganizationLostDefending = new TerrainCosts();
+        public TerrainCosts HealthLostDefending = new TerrainCosts();
+        /// <summary>Health and organization, each, that a turn of rest gives back.</summary>
+        public TerrainCosts Rest = new TerrainCosts();
         /// <summary>Which art to show.</summary>
         public string Art = "";
         /// <summary>How many figures stand on the hex at full strength.</summary>
@@ -67,6 +70,7 @@ namespace ToyArmy.Rules
         public string FireAnimation = "";
 
         public bool CanMove => Move.Grass > 0;
+        public bool CanAttack => Attack.Grass > 0;
     }
 
     [Serializable]
@@ -125,8 +129,6 @@ namespace ToyArmy.Rules
         public int LessReplyPerAttackPercent = 15;
         public int LeastReplyPercent = 25;
 
-        public int OrganizationLostAttacking = 1;
-        public int HealthLostAttacking = 2;
         public int MoraleLostPerVolley = 3;
         public int MoraleLostPerPercentOfMen = 2;
 

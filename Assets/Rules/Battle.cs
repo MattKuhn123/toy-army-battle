@@ -191,8 +191,8 @@ namespace ToyArmy.Rules
             Remember(unit);
             Log(OrderKind.Rest, unit, unit.Position);
             unit.Points = 0;
-            unit.Health = Math.Min(Most, unit.Health + unit.Formation.HealthFromRest);
-            unit.Organization = Math.Min(Most, unit.Organization + unit.Formation.OrganizationFromRest);
+            unit.Health = Math.Min(Most, unit.Health + unit.Formation.Rest[Map[unit.Position].Terrain]);
+            unit.Organization = Math.Min(Most, unit.Organization + unit.Formation.Rest[Map[unit.Position].Terrain]);
             unit.Morale = Math.Min(Most, unit.Morale + Numbers.MoraleFromRest);
             unit.Rounds = Math.Min(unit.Type.Rounds, unit.Rounds + Numbers.RoundsFromRest);
         }

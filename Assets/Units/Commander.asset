@@ -37,16 +37,41 @@ MonoBehaviour:
         Forest: 7
         Town: 8
         Knoll: 9
-      Attack: 0
+      Attack:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
       ChangesToAttack: 0
       CanCharge: 0
       CombatReady: 0
       CanBeSurprised: 0
       FirePercent: 0
-      OrganizationLostDefending: 8
-      HealthLostDefending: 14
-      HealthFromRest: 8
-      OrganizationFromRest: 8
+      OrganizationLostAttacking:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
+      HealthLostAttacking:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
+      OrganizationLostDefending:
+        Grass: 8
+        Forest: 8
+        Town: 9
+        Knoll: 7
+      HealthLostDefending:
+        Grass: 14
+        Forest: 12
+        Town: 16
+        Knoll: 11
+      Rest:
+        Grass: 8
+        Forest: 8
+        Town: 10
+        Knoll: 7
       Art: commander
       Figures: 1
       MoveAnimation: march
@@ -65,16 +90,41 @@ MonoBehaviour:
         Forest: 8
         Town: 9
         Knoll: 10
-      Attack: 0
+      Attack:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
       ChangesToAttack: 0
       CanCharge: 0
       CombatReady: 0
       CanBeSurprised: 0
       FirePercent: 0
-      OrganizationLostDefending: 4
-      HealthLostDefending: 7
-      HealthFromRest: 7
-      OrganizationFromRest: 7
+      OrganizationLostAttacking:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
+      HealthLostAttacking:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
+      OrganizationLostDefending:
+        Grass: 4
+        Forest: 4
+        Town: 5
+        Knoll: 3
+      HealthLostDefending:
+        Grass: 7
+        Forest: 5
+        Town: 9
+        Knoll: 4
+      Rest:
+        Grass: 7
+        Forest: 7
+        Town: 9
+        Knoll: 6
       Art: commander
       Figures: 1
       MoveAnimation: march

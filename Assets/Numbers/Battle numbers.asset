@@ -46,8 +46,6 @@ MonoBehaviour:
     WeakReplyPercent: 50
     LessReplyPerAttackPercent: 15
     LeastReplyPercent: 25
-    OrganizationLostAttacking: 1
-    HealthLostAttacking: 2
     MoraleLostPerVolley: 3
     MoraleLostPerPercentOfMen: 2
     MoraleToAttack: 45

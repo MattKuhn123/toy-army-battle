@@ -37,16 +37,41 @@ MonoBehaviour:
         Forest: 4
         Town: 5
         Knoll: 8
-      Attack: 0
+      Attack:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
       ChangesToAttack: 0
       CanCharge: 0
       CombatReady: 0
       CanBeSurprised: 1
       FirePercent: 0
-      OrganizationLostDefending: 8
-      HealthLostDefending: 14
-      HealthFromRest: 8
-      OrganizationFromRest: 8
+      OrganizationLostAttacking:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
+      HealthLostAttacking:
+        Grass: 0
+        Forest: 0
+        Town: 0
+        Knoll: 0
+      OrganizationLostDefending:
+        Grass: 6
+        Forest: 6
+        Town: 7
+        Knoll: 5
+      HealthLostDefending:
+        Grass: 10
+        Forest: 8
+        Town: 12
+        Knoll: 7
+      Rest:
+        Grass: 12
+        Forest: 12
+        Town: 14
+        Knoll: 11
       Art: siege_gun
       Figures: 1
       MoveAnimation: travel
@@ -65,16 +90,41 @@ MonoBehaviour:
         Forest: 5
         Town: 5
         Knoll: 8
-      Attack: 7
+      Attack:
+        Grass: 7
+        Forest: 7
+        Town: 7
+        Knoll: 7
       ChangesToAttack: 0
       CanCharge: 0
       CombatReady: 1
       CanBeSurprised: 0
       FirePercent: 100
-      OrganizationLostDefending: 4
-      HealthLostDefending: 7
-      HealthFromRest: 7
-      OrganizationFromRest: 7
+      OrganizationLostAttacking:
+        Grass: 1
+        Forest: 1
+        Town: 1
+        Knoll: 1
+      HealthLostAttacking:
+        Grass: 1
+        Forest: 1
+        Town: 1
+        Knoll: 1
+      OrganizationLostDefending:
+        Grass: 5
+        Forest: 5
+        Town: 6
+        Knoll: 4
+      HealthLostDefending:
+        Grass: 8
+        Forest: 6
+        Town: 10
+        Knoll: 5
+      Rest:
+        Grass: 10
+        Forest: 10
+        Town: 12
+        Knoll: 9
       Art: siege_gun
       Figures: 1
       MoveAnimation: drive

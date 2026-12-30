@@ -12,18 +12,18 @@ namespace ToyArmy.Rules
             if (target == null || target.Gone || target.Side == unit.Side) return null;
             Formation f = unit.Formation;
             int cost = 0;
-            if (f.Attack == 0)
+            if (!f.CanAttack)
             {
                 if (!f.ChangesToAttack || !(ChangeCost(unit) is int change)) return null;
                 cost = change;
                 f = unit.Type.Formations[(unit.FormationIndex + 1) % unit.Type.Formations.Length];
             }
-            if (f.Attack == 0 || unit.Position.DistanceTo(target.Position) > unit.Type.Range) return null;
-            cost += f.Attack;
-            if (unit.Type.FiresFromDistance) return cost;
+            if (!f.CanAttack || unit.Position.DistanceTo(target.Position) > unit.Type.Range) return null;
             Tile there = Map[target.Position];
+            cost += f.Attack[there.Terrain];
+            if (unit.Type.FiresFromDistance) return cost;
             if (Math.Abs(there.Height - Map[unit.Position].Height) > SteepestClimb || f.Move[there.Terrain] == 0) return null;
-            return cost + f.Move[there.Terrain] - f.Move.Grass;
+            return cost;
         }
 
         public bool CanAttack(Unit unit, Unit target, bool charge = false)
@@ -34,7 +34,7 @@ namespace ToyArmy.Rules
             return !charge || AttackFormation(unit).CanCharge;
         }
 
-        Formation AttackFormation(Unit unit) => unit.Formation.Attack == 0 && unit.Formation.ChangesToAttack
+        Formation AttackFormation(Unit unit) => !unit.Formation.CanAttack && unit.Formation.ChangesToAttack
             ? unit.Type.Formations[(unit.FormationIndex + 1) % unit.Type.Formations.Length] : unit.Formation;
 
         public IEnumerable<Unit> Targets(Unit unit) => Units.Where(e => CanAttack(unit, e));
@@ -44,7 +44,7 @@ namespace ToyArmy.Rules
         {
             // Try it on a copy of the shooter, because marching infantry changes formation first.
             Unit attacker = unit.Copy();
-            if (attacker.Formation.Attack == 0) NextFormation(attacker);
+            if (!attacker.Formation.CanAttack) NextFormation(attacker);
             Exchange x = Plan(attacker, target);
             var f = new AttackForecast { Rear = x.Rear, Surprised = x.Surprised };
             if (x.DefenderFirst)
@@ -98,13 +98,14 @@ namespace ToyArmy.Rules
             var events = new List<BattleEvent>();
 
             attacker.Points -= AttackCost(attacker, target).Value;
-            if (attacker.Formation.Attack == 0)
+            if (!attacker.Formation.CanAttack)
             {
                 NextFormation(attacker);
                 events.Add(new BattleEvent { Kind = EventKind.FormationChanged, Unit = attacker });
             }
             Exchange x = Plan(attacker, target);
             Hex from = attacker.Position, ground = target.Position;
+            Formation attackerForm = attacker.Formation, targetForm = target.Formation; // before anyone packs up and runs
             attacker.Facing = from.DirectionTo(ground);
             if (from.DistanceTo(ground) == 1) target.AttackedFrom.Add(ground.DirectionTo(from));
             if (x.Replies) target.Facing = ground.DirectionTo(from);
@@ -133,11 +134,10 @@ namespace ToyArmy.Rules
                 Breaks(attacker, ground, events);
             }
 
-            if (!attacker.Type.FiresFromDistance)
-            {
-                Wear(attacker, Numbers.OrganizationLostAttacking, Numbers.HealthLostAttacking);
-                Wear(target, target.Formation.OrganizationLostDefending, target.Formation.HealthLostDefending);
-            }
+            // A unit fired at from a distance doesn't fight back, so only the shooter wears.
+            Terrain field = Map[ground].Terrain;
+            Wear(attacker, attackerForm.OrganizationLostAttacking[field], attackerForm.HealthLostAttacking[field]);
+            if (!attacker.Type.FiresFromDistance) Wear(target, targetForm.OrganizationLostDefending[field], targetForm.HealthLostDefending[field]);
 
             // FIGHT-2: the attacker takes the hex if the defender left it.
             bool stands = !attacker.Gone && attacker.Position == from && !attacker.Routed;

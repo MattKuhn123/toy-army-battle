@@ -42,12 +42,12 @@ public class FightingTests
     {
         Battle b = Field("g0", "g0", "f0", "f0");
         Unit g = Add(b, "assault", Side.Green, 0, 1), t = Add(b, "assault", Side.Tan, 0, 2, 1);
-        Assert.Equal(3 + 7 + 4, b.AttackCost(g, t));
-        Assert.False(b.CanAttack(g, t));
+        Assert.Equal(3 + 10, b.AttackCost(g, t));
         g.FormationIndex = 1;
-        Assert.Equal(11, b.AttackCost(g, t));
+        Assert.Equal(10, b.AttackCost(g, t));
         b.Attack(g, t);
-        Assert.Equal(2, g.Points);
+        Assert.Equal(3, g.Points);
+        Assert.Equal((79, 77, 76, 75), (g.Organization, g.Health, t.Organization, t.Health)); // wear in forest
 
         b = Field();
         g = Add(b, "assault", Side.Green, 6, 5);

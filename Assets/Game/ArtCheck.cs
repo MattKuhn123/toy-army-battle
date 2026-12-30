@@ -14,7 +14,10 @@ namespace ToyArmy.Game
         Board board;
         Unit selected;
         string message = "Click a green unit.";
-        float framedAspect;
+        Vector2Int framed;
+        bool panel;
+        const float PanelWidth = 330, PanelHeight = 190;
+        static float GuiScale => Mathf.Max(1f, Screen.height / 720f);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Begin()
@@ -39,6 +42,7 @@ namespace ToyArmy.Game
 
         void Build(bool useSceneCamera)
         {
+            panel = useSceneCamera;      // the pictures are taken without it
             Battle = DataFiles.ReadBattle(Data("art_check"), DataFiles.ReadUnits(Data("units")));
             var library = new SpriteLibrary();
             board = new GameObject("Board").AddComponent<Board>();
@@ -60,20 +64,29 @@ namespace ToyArmy.Game
         {
             var points = Battle.Map.Hexes.Select(h => HexLayout.Center(h, Battle.Map[h].Height)).ToList();
             float left = points.Min(p => p.x), right = points.Max(p => p.x), low = points.Min(p => p.y), high = points.Max(p => p.y);
-            framedAspect = Camera.aspect;
+            framed = new Vector2Int(Screen.width, Screen.height);
             Camera.orthographic = true;
             Camera.clearFlags = CameraClearFlags.SolidColor;
             Camera.backgroundColor = new Color(0.20f, 0.23f, 0.20f);
             Camera.transform.position = new Vector3((left + right) / 2, (low + high) / 2, -10);
             Camera.transform.rotation = Quaternion.identity;
             float width = right - left + HexLayout.Radius * 2.4f, tall = high - low + HexLayout.Radius * 2f;
-            Camera.orthographicSize = Mathf.Max(tall / 2, width / 2 / Mathf.Max(0.1f, Camera.aspect));
+            // The panel takes a strip of the screen: on the left in a wide window, across the top in a tall one.
+            float aspect = Mathf.Max(0.1f, Camera.aspect);
+            float side = !panel ? 0 : Mathf.Min(0.5f, (PanelWidth + 20) * GuiScale / Screen.width);
+            float top = !panel ? 0 : Mathf.Min(0.6f, (PanelHeight + 20) * GuiScale / Screen.height);
+            float beside = Mathf.Max(tall / 2, width / 2 / (aspect * (1 - side)));
+            float below = Mathf.Max(tall / 2 / (1 - top), width / 2 / aspect);
+            Camera.orthographicSize = Mathf.Min(beside, below);
+            Camera.transform.position += beside <= below
+                ? new Vector3(-side * beside * aspect, 0, 0)
+                : new Vector3(0, top * below, 0);
         }
 
         /// <summary>Keeps the whole map in view when the window changes shape.</summary>
         void LateUpdate()
         {
-            if (!Mathf.Approximately(Camera.aspect, framedAspect)) Frame();
+            if (framed.x != Screen.width || framed.y != Screen.height) Frame();
         }
 
         public UnitGroup Group(Unit u) => groups[u];
@@ -131,12 +144,12 @@ namespace ToyArmy.Game
 
         void OnGUI()
         {
-            float scale = Mathf.Max(1f, Screen.height / 720f);
+            float scale = GuiScale;
             GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1));
-            GUILayout.BeginArea(new Rect(10, 10, 330, 190), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(10, 10, PanelWidth, PanelHeight), GUI.skin.box);
             GUILayout.Label($"Turn {Battle.Turn}: {(Battle.Active == Side.Green ? "green" : "tan")} to move");
             GUILayout.Label(message);
-            GUILayout.Label("Click a pale hex to move. Red rings are targets.");
+            GUILayout.Label(Busy ? "Click to skip ahead." : "Click a pale hex to move. Red rings are targets.");
             GUI.enabled = !Busy;
             if (GUILayout.Button("Change formation (F)")) ChangeFormation();
             if (GUILayout.Button("Undo (U)")) Undo();
@@ -146,7 +159,12 @@ namespace ToyArmy.Game
             GUI.matrix = Matrix4x4.identity;
 
             Event e = Event.current;
-            if (Busy) return;
+            if (Busy)
+            {
+                // A click hurries a unit to the end of what it is doing.
+                if (e.type == EventType.MouseDown && e.button == 0) { Hurry(); e.Use(); }
+                return;
+            }
             if (e.type == EventType.KeyDown)
             {
                 if (e.keyCode == KeyCode.F) ChangeFormation();
@@ -162,6 +180,12 @@ namespace ToyArmy.Game
                 if (HexLayout.At(Battle.Map, world) is Hex h) Click(h); else Select(null);
                 e.Use();
             }
+        }
+
+        void Hurry()
+        {
+            foreach (UnitGroup g in groups.Values.ToList())
+                for (int i = 0; i < 100 && g.Busy; i++) g.Advance(60);
         }
 
         void Undo()

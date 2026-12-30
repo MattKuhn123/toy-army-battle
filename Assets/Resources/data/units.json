@@ -23,8 +23,8 @@
           },
           "controls": false,
           "art": "assault",
-          "moveAnimation": "run",
-          "stillAnimation": "stand_ease",
+          "moveAnimation": "march",
+          "stillAnimation": "march",
           "fireAnimation": "fire_stand"
         },
         {
@@ -147,8 +147,8 @@
           },
           "controls": false,
           "art": "siege_gun",
-          "moveAnimation": "drive",
-          "stillAnimation": "drive",
+          "moveAnimation": "travel",
+          "stillAnimation": "travel",
           "fireAnimation": "fire"
         },
         {
@@ -193,7 +193,7 @@
           "controls": false,
           "art": "commander",
           "moveAnimation": "march",
-          "stillAnimation": "stand_ease",
+          "stillAnimation": "march",
           "fireAnimation": ""
         },
         {

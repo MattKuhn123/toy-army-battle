@@ -97,7 +97,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -105,7 +105,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -360,7 +361,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -368,7 +369,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -623,7 +625,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -631,7 +633,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -891,7 +894,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -899,7 +902,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -1167,7 +1171,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -1175,7 +1179,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -1430,7 +1435,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -1438,7 +1443,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -1699,7 +1705,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -1707,7 +1713,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -1976,7 +1983,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -1984,7 +1991,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -2220,7 +2228,7 @@
     "march": {
      "sheet": "base",
      "directions": 6,
-     "fps": 10,
+     "fps": 12,
      "frames": 8,
      "loop": true,
      "draw": "unit",
@@ -2228,7 +2236,8 @@
       "shadow": 8,
       "green": 8,
       "tan": 8
-     }
+     },
+     "ground_metres_per_loop": 1.2
     },
     "stand_ease": {
      "sheet": "base",
@@ -2713,6 +2722,11 @@
      "tan": "vehicles/siege_gun/siege_gun_destroy_tan",
      "effect": "vehicles/siege_gun/siege_gun_destroy_effect",
      "smoke": "vehicles/siege_gun/siege_gun_destroy_smoke"
+    },
+    "travel": {
+     "shadow": "vehicles/siege_gun/siege_gun_travel_shadow",
+     "green": "vehicles/siege_gun/siege_gun_travel_green",
+     "tan": "vehicles/siege_gun/siege_gun_travel_tan"
     }
    },
    "animations": {
@@ -2782,6 +2796,19 @@
      "draw": "over_unit",
      "layers": {
       "smoke": 8
+     }
+    },
+    "travel": {
+     "sheet": "travel",
+     "directions": 6,
+     "fps": 12,
+     "frames": 4,
+     "loop": true,
+     "draw": "unit",
+     "layers": {
+      "shadow": 1,
+      "green": 4,
+      "tan": 4
      }
     }
    }
